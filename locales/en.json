@@ -37,6 +37,7 @@
   "common.titles.profile": "Profile",
   "blocks.header.main_menu": "Menu",
   "blocks.header.search": "Search",
+  "blocks.header.search_placeholder": "Search for a device or article...",
   "blocks.header.cart": "Cart",
   "blocks.header.close": "Close",
   "blocks.header.back": "Back",
