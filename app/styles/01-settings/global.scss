@@ -26,13 +26,21 @@ $main-text-color: var(--main-text-color);
   --font-main: 'Hasan Aya', 'PingARLT', 'Dubai', 'Segoe UI', Tahoma, sans-serif !important;
   --font-latin: '29LT Bukra', 'PingARLT', 'Segoe UI', Tahoma, sans-serif;
 
-  /* Core palette — exact hex values from the guidelines. */
-  --iqraa-primary: #8b5a93;
-  --iqraa-primary-deep: #5a2f64;
-  --iqraa-lavender: #d9c6df;
-  --iqraa-ivory: #f7f4ee;
-  --iqraa-ink: #262333;
+  /* Core palette — sampled from the approved Home / Category / Product mockups. */
+  --iqraa-primary: #8b1f8b;
+  --iqraa-primary-deep: #6f1670;
+  --iqraa-lavender: #efe4f6;
+  --iqraa-lavender-soft: #f7f0f9;
+  --iqraa-ivory: #fbf9fc;
+  --iqraa-ink: #2b1233;
+  --iqraa-muted: #6b6473;
   --iqraa-white: #ffffff;
+  --iqraa-border: #e9e2ed;
+  --iqraa-star: #f2a93b;
+  --iqraa-success: #1e7b3c;
+  --iqraa-success-bg: #e6f6ea;
+  --iqraa-topbar: #5e1e7c;
+  --iqraa-footer: #2b1233;
 
   /* Symbol-only colours, kept independent from the UI palette by the guide. */
   --iqraa-symbol-purple: #694680;

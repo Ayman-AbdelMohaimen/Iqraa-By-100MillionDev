@@ -112,7 +112,7 @@ describe('EnhancedSlider', () => {
   it('uses the default label when the slide has no button text', () => {
     const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
     expect(container.querySelector('.iqraa-hero-btn-primary')?.textContent).toContain(
-      'تسوق جميع الأجهزة'
+      'تسوق الأجهزة الآن'
     );
   });
 
@@ -145,7 +145,7 @@ describe('EnhancedSlider', () => {
       <EnhancedSlider data={{ slides: [{ ...mockSlides[0], btnname: '   ', url: '/offers' }] }} />
     );
     expect(container.querySelector('.iqraa-hero-btn-primary')?.textContent).toContain(
-      'تسوق جميع الأجهزة'
+      'تسوق الأجهزة الآن'
     );
   });
 

@@ -151,6 +151,72 @@
   }
 }
 
+/* Desktop search pill — fills the middle column, capped so it stays a pill
+   rather than stretching the full width on wide screens. */
+.site-header__search-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 40rem;
+  margin-inline: clamp(0.75rem, 2.5vw, 2.25rem);
+}
+
+/* Labelled action (wishlist): a text + icon pill rather than a 40px circle. */
+.header-action--labeled {
+  grid-auto-flow: column;
+  width: auto;
+  height: 2.5rem;
+  gap: 0.45rem;
+  padding-inline: 0.55rem;
+  border-radius: 999px;
+
+  svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .site-header__action-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--iqraa-ink);
+  }
+
+  &:hover .site-header__action-label {
+    color: var(--iqraa-primary);
+  }
+}
+
+/* Guest login: icon + label, matching the wishlist pill beside it. */
+.site-header__actions .s-user-menu-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.5rem;
+  padding-inline: 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--iqraa-ink);
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  svg,
+  i {
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--iqraa-primary);
+  }
+
+  &:hover {
+    background-color: var(--iqraa-lavender-soft);
+    color: var(--iqraa-primary);
+  }
+}
+
 /* Phones: the bottom bar (`mobile-bottom-bar.scss`, same breakpoint) has its
    own search tab, so the header's search button goes. */
 @media (max-width: 767px) {
@@ -679,11 +745,16 @@
 }
 
 .s-cart-summary-count {
-  /* Smaller than the plugin default (h-5 w-5, p-1) so it clears the bag icon;
-     `top/right: auto` cancel the plugin's corner anchor so the values below win. */
-  @apply h-4 w-4 p-0 text-[10px] leading-none -bottom-1.5 left-1/2 -translate-x-1/2 bg-red-700;
-  top: auto !important;
-  right: auto;
+  /* The approved header pins the count to the icon's inline-end top corner,
+     in brand purple rather than the plugin's red. */
+  @apply h-[1.1rem] w-[1.1rem] p-0 text-[10px] leading-none;
+  inset-block-start: -0.1rem !important;
+  inset-inline-end: -0.15rem !important;
+  inset-block-end: auto !important;
+  inset-inline-start: auto !important;
+  transform: none;
+  background-color: var(--iqraa-primary);
+  color: #ffffff;
 }
 
 /* =========================================================================
@@ -702,13 +773,17 @@
   @apply h-0;
 }
 
-/* --- top bar ----------------------------------------------------------- */
+/* --- top bar -----------------------------------------------------------
+   The approved header has a deep-purple utility bar above the white main bar:
+   the footer menu on the start side and the currency / phone / email on the
+   end side, all in white. */
 .site-header__topnav {
-  @apply hidden border-b border-gray-100 bg-white text-xs text-gray-500 lg:block;
+  @apply hidden border-b border-white/10 text-xs text-white lg:block;
+  background-color: var(--iqraa-topbar);
 }
 
 .site-header__topnav-inner {
-  @apply flex min-h-[40px] items-center justify-between gap-6;
+  @apply flex min-h-[36px] items-center justify-between gap-6;
 }
 
 /* `<salla-menu topnav>` renders `.s-menu-topnav-list` — a plain row of links. */
@@ -720,7 +795,7 @@
   }
 
   a {
-    @apply whitespace-nowrap text-gray-500 transition-colors hover:text-primary;
+    @apply whitespace-nowrap text-white/85 transition-colors hover:text-white;
   }
 
   /* The divider is each item's inline-end border. Equal padding on both of its
@@ -735,6 +810,10 @@
 
     &:last-child {
       @apply pe-0;
+    }
+
+    &:not(:last-child) {
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.25);
     }
   }
 }
@@ -763,7 +842,7 @@
 }
 
 .site-header__topnav-action {
-  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary;
+  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-white/85 transition-colors hover:bg-white/10 hover:text-white;
 }
 
 .site-header__topnav-action + .site-header__topnav-action {
@@ -771,7 +850,7 @@
 
   &::before {
     content: '';
-    @apply absolute inset-y-1.5 w-px bg-gray-200;
+    @apply absolute inset-y-1.5 w-px bg-white/20;
     inset-inline-start: -2px;
   }
 }
@@ -783,13 +862,13 @@
 
   .site-header__topnav-action + &::before {
     content: '';
-    @apply absolute inset-y-1.5 w-px bg-gray-200;
+    @apply absolute inset-y-1.5 w-px bg-white/20;
     inset-inline-start: -2px;
   }
 }
 
 .site-header__topnav-contact {
-  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary;
+  @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-white/85 transition-colors hover:bg-white/10 hover:text-white;
 }
 
 .site-header__topnav-action-label {
@@ -797,40 +876,20 @@
 }
 
 .site-header__topnav-icon {
-  @apply h-4 w-4 shrink-0 text-gray-400;
+  @apply h-4 w-4 shrink-0 text-white/70;
 }
 
 .site-header__topnav-caret {
-  @apply h-3 w-3 shrink-0 text-gray-400;
+  @apply h-3 w-3 shrink-0 text-white/70;
 }
 
-/* `topnav_is_dark` setting: the engine adds `topnav-is-dark` to <body>. */
+/* `topnav_is_dark` setting: the engine adds `topnav-is-dark` to <body>.
+   The bar is already the approved deep purple, so the setting only keeps its
+   text white rather than repainting it near-black. */
 body.topnav-is-dark .site-header__topnav {
-  @apply border-gray-300/10 bg-dark text-gray-300;
-
-  .site-header__topnav-menu a,
-  .site-header__topnav-action,
-  .site-header__topnav-contact,
-  .site-header__topnav-icon,
-  .site-header__topnav-caret {
-    @apply text-gray-300;
-  }
-
-  .site-header__topnav-menu a,
-  .site-header__topnav-action,
-  .site-header__topnav-contact {
-    @apply hover:opacity-80;
-  }
-
-  .site-header__topnav-action,
-  .site-header__topnav-contact {
-    @apply hover:bg-gray-100/[0.15];
-  }
-
-  .site-header__topnav-action + .site-header__topnav-action::before,
-  .site-header__topnav-action + .site-header__topnav-contacts::before {
-    @apply bg-gray-300/10;
-  }
+  background-color: var(--iqraa-topbar);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 /* The lite layout has no top bar, so the setting darkens its only bar. */

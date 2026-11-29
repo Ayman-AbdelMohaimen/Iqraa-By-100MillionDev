@@ -27,8 +27,9 @@ describe('Iqraa mega menu columns', () => {
 describe('hero side list', () => {
   it('aligns each feature row to the inline start, which is the right edge in RTL', () => {
     const source = collapsed(readFileSync(`${stylesDir}home-blocks.scss`, 'utf8'));
-    expect(source).toContain('@apply flex items-center justify-start gap-2 text-right;');
-    expect(source).not.toContain('@apply flex items-center justify-end gap-2 text-right;');
+    expect(source).toContain('.iqraa-hero-word {');
+    expect(source).toMatch(/\.iqraa-hero-word\s*\{[^}]*@apply flex items-center gap-2/);
+    expect(source).not.toMatch(/\.iqraa-hero-word\s*\{[^}]*justify-end/);
   });
 });
 

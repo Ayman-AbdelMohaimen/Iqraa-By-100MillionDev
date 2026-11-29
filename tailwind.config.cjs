@@ -51,13 +51,21 @@ module.exports = {
         // Iqraa Brand Guidelines v0.9 — use these instead of Tailwind's
         // built-in purple ramp, which is off-brand.
         iqraa: {
-          primary: 'var(--iqraa-primary)',
-          deep: 'var(--iqraa-primary-deep)',
-          lavender: 'var(--iqraa-lavender)',
-          ivory: 'var(--iqraa-ivory)',
-          ink: 'var(--iqraa-ink)',
-          white: 'var(--iqraa-white)',
-          cover: 'var(--iqraa-cover)',
+          primary: '#8B1F8B',
+          deep: '#6F1670',
+          lavender: '#EFE4F6',
+          'lavender-soft': '#F7F0F9',
+          ivory: '#FBF8FC',
+          ink: '#2B1233',
+          muted: '#6D5A72',
+          border: '#E9E2ED',
+          star: '#F2A93B',
+          success: '#1E7B3C',
+          'success-bg': '#E6F6EA',
+          topbar: '#5E1E7C',
+          footer: '#2B1233',
+          white: '#FFFFFF',
+          cover: '#4E1A63',
         },
       },
       spacing: {

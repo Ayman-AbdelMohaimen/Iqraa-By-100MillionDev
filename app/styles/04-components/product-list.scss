@@ -177,3 +177,51 @@
     }
   }
 }
+/* Category hero */
+.iqraa-category-hero {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0.5rem 0 1rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #f7f0f9 0%, #efe2f6 100%);
+  border: 1px solid #eadff0;
+  @media (min-width: 768px) { grid-template-columns: minmax(0, 1fr) auto; padding: 2rem; }
+}
+.iqraa-category-hero__eyebrow { margin: 0 0 0.4rem; color: var(--iqraa-primary); font-size: 0.82rem; font-weight: 700; }
+.iqraa-category-hero__title { margin: 0; color: var(--iqraa-ink); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.3; }
+.iqraa-category-hero__desc { margin: 0.65rem 0 0; max-width: 42rem; color: var(--iqraa-muted); line-height: 1.8; }
+.iqraa-category-hero__media { display: flex; justify-content: center; }
+.iqraa-category-hero__image { max-height: 180px; width: auto; object-fit: contain; }
+
+.iqraa-category-benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  @media (min-width: 1024px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.iqraa-category-benefits__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #eadff0;
+  border-radius: 0.85rem;
+  background: #fff;
+  strong { display: block; font-size: 0.82rem; font-weight: 800; color: var(--iqraa-ink); }
+  span:last-child { display: block; font-size: 0.72rem; color: var(--iqraa-muted); }
+}
+.iqraa-category-benefits__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; flex-shrink: 0;
+  border-radius: 0.7rem; background: var(--iqraa-lavender-soft); color: var(--iqraa-primary);
+}
+
+.s-catalog-toolbar__start { display: flex; align-items: center; gap: 0.75rem; }
+.s-catalog-toolbar__count { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--iqraa-muted); white-space: nowrap; }
+
+/* Lavender filter panel */
+.s-filters-widget { background: #fbf8fd; border: 1px solid #eadff0; border-radius: 1rem; padding: 1rem; }
+@media (max-width: 767px) { .s-filters-widget { background: transparent; border: 0; padding: 0; } }

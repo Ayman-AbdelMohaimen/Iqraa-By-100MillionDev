@@ -1233,98 +1233,160 @@
   @apply mt-0;
 
   .swiper-slide {
-    height: clamp(380px, 34vw, 470px);
-    min-height: 22rem;
+    height: clamp(390px, 35vw, 470px);
+    min-height: 23rem;
     aspect-ratio: auto;
-    background: linear-gradient(135deg, var(--iqraa-white) 0%, var(--iqraa-ivory) 100%) !important;
-    border-bottom: 1px solid #EAE3D5;
+    background:
+      radial-gradient(120% 150% at 0% 100%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+      linear-gradient(115deg, var(--iqraa-lavender-soft) 0%, #f3e8f7 55%, #eddcf3 100%) !important;
+    border-bottom: 1px solid var(--iqraa-border);
 
     @media (min-width: 1024px) {
-      height: clamp(420px, 32vw, 490px);
-      min-height: 25rem;
+      height: clamp(420px, 33vw, 500px);
+      min-height: 26rem;
     }
   }
 
-  /* Remove any dark overlay from slide image */
+  /* The approved hero is a designed lavender band, not a photo overlay. */
   .overlay-bg,
   .overlay-bg::after {
     background: transparent !important;
     content: none !important;
   }
 
-  /* Disable legacy full-cover background image on the slide so the rich layout shines */
   .swiper-slide > div:first-child {
     display: none !important;
   }
 
-  /* Iqraa Hero Layout Styling */
   .iqraa-hero-container {
-    @apply py-6 sm:py-8 lg:py-10;
-    // Keep the side list distinct from the hero caption: real space plus a hairline
-    // between the two columns (a rule, not a card surface).
-    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    @apply flex h-full items-center justify-between;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
   }
 
-  /*
-    The approved hero has plain feature text on the page, not four pill cards.
-    No fill, border, radius, shadow or hover motion — those turned the side list
-    into a stack of cards that blended into the headline beside it.
-  */
-  .iqraa-hero-badges {
-    padding-inline-end: clamp(1.5rem, 2.5vw, 2.5rem);
-    border-inline-end: 1px solid rgba(139, 90, 147, 0.22);
+  .iqraa-hero-main {
+    @apply relative z-[1] max-w-[34rem] text-start;
   }
 
-  .iqraa-hero-badge {
-    // `justify-end` is left in RTL, so the side list looked left-aligned even
-    // though it sits on the right. Logical `justify-start` packs each row at
-    // the inline start — the right edge in Arabic — keeping the list stacked
-    // and starting from the right as approved.
-    @apply flex items-center justify-start gap-2 text-right;
+  .iqraa-hero-eyebrow {
+    @apply inline-flex items-center rounded-full bg-white/75 px-4 py-1.5 text-xs font-bold text-iqraa-deep;
+    border: 1px solid #e6d3ec;
+    margin-bottom: 0.9rem;
+  }
 
-    .iqraa-hero-badge-icon {
-      @apply flex h-5 w-5 shrink-0 items-center justify-center text-iqraa-primary;
-    }
+  .iqraa-hero-title {
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+    text-wrap: balance;
+  }
 
-    .iqraa-hero-badge-text {
-      @apply text-xs font-semibold leading-5 text-iqraa-ink;
-    }
+  .iqraa-hero-subtitle {
+    @apply text-iqraa-muted;
+    max-width: 30rem;
+    font-size: clamp(0.95rem, 1.35vw, 1.1rem);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .iqraa-hero-actions {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .iqraa-hero-btn-primary,
+  .iqraa-hero-btn-outline {
+    @apply inline-flex h-[3.15rem] items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold transition-all sm:text-base;
   }
 
   .iqraa-hero-btn-primary {
-    @apply inline-flex items-center justify-center font-bold text-white bg-iqraa-primary hover:bg-iqraa-deep px-6 py-3 rounded-xl shadow-md transition-all hover:shadow-lg active:scale-95 text-sm sm:text-base;
+    @apply bg-iqraa-primary text-white shadow-sm hover:bg-iqraa-deep hover:shadow-md active:scale-[0.98];
   }
 
   .iqraa-hero-btn-outline {
-    @apply inline-flex items-center justify-center font-bold text-iqraa-primary bg-white border border-iqraa-primary hover:border-iqraa-deep hover:bg-iqraa-ivory px-6 py-3 rounded-xl transition-all active:scale-95 text-sm sm:text-base;
+    @apply border border-iqraa-primary bg-white/80 text-iqraa-primary hover:border-iqraa-deep hover:bg-white hover:text-iqraa-deep active:scale-[0.98];
+  }
+
+  .iqraa-hero-visual {
+    @apply hidden shrink-0 items-center gap-5 md:flex;
   }
 
   .iqraa-hero-device-wrapper {
-    @apply relative max-w-sm lg:max-w-md;
+    @apply relative;
 
     .iqraa-hero-device-img {
-      @apply w-full h-auto max-h-[340px] lg:max-h-[380px] object-contain drop-shadow-2xl rounded-2xl;
+      @apply h-auto w-full object-contain;
+      max-width: clamp(18rem, 26vw, 27rem);
+      max-height: 370px;
+      filter: drop-shadow(0 28px 30px rgba(76, 19, 96, 0.18));
     }
   }
 
+  /* White vertical-words card at the far end of the hero. */
   .iqraa-hero-vertical-words {
-    @apply flex flex-col gap-3 text-xs sm:text-sm font-bold text-gray-400 select-none;
+    @apply flex flex-col rounded-2xl bg-white p-1.5 shadow-[0_18px_40px_rgba(76,19,96,0.12)];
+    min-width: 7.75rem;
+  }
 
-    span {
-      @apply transition-colors hover:text-iqraa-deep;
+  .iqraa-hero-word {
+    @apply flex items-center gap-2 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-iqraa-lavender-soft;
+
+    & + & {
+      border-top: 1px solid var(--iqraa-border);
+    }
+  }
+
+  .iqraa-hero-word-icon {
+    @apply flex h-5 w-5 shrink-0 items-center justify-center text-iqraa-primary;
+  }
+
+  .iqraa-hero-word-text {
+    @apply text-sm font-bold text-iqraa-ink;
+  }
+
+  /* Hero pagination sits on the lavender band, not over a photo. */
+  .swiper-pagination-bullet {
+    @apply bg-iqraa-primary/25;
+  }
+
+  .swiper-pagination-bullet-active {
+    @apply bg-iqraa-primary;
+  }
+
+  .s-slider-nav-arrow {
+    @apply bg-white/80 text-iqraa-primary shadow-sm hover:bg-white hover:text-iqraa-deep;
+  }
+
+  @media (max-width: 1023px) {
+    .iqraa-hero-vertical-words {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .iqraa-hero-visual {
+      display: none;
+    }
+
+    .iqraa-hero-main {
+      max-width: none;
+    }
+
+    .iqraa-hero-title {
+      font-size: clamp(1.9rem, 8vw, 2.5rem);
     }
   }
 
   /* Reserve the same height while the slider's skeleton shows, so nothing
      below jumps when the slides load. */
   .s-skeleton-slider-image {
-    height: clamp(340px, 75vw, 420px) !important;
-    min-height: 20rem !important;
+    height: clamp(390px, 85vw, 470px) !important;
+    min-height: 23rem !important;
     aspect-ratio: auto !important;
 
     @media (min-width: 1024px) {
-      height: clamp(380px, 32vw, 460px) !important;
-      min-height: 24rem !important;
+      height: clamp(420px, 33vw, 500px) !important;
+      min-height: 26rem !important;
     }
   }
 }
@@ -1565,44 +1627,172 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 
 .s-block--main-links {
   @extend .s-block--categories;
+}
 
-    /* Three links a row on phones, not the shared slider's two (slider.scss). */
-  .slide--one-eighth {
-    @apply w-1/3 md:w-1/4 lg:w-[12.5%];
+/*
+  "Shop by need" tiles (markup: app/components/home/MainLinks.tsx).
+  Four soft pastel cards — icon, title, one-line description and a round arrow
+  at the inline-end corner — reflowing from one column on phones to four on
+  desktop. No card shadows at rest; the tile lifts on hover only.
+*/
+.iqraa-needs {
+  padding-block: 2.25rem 0.75rem;
+
+  @media (min-width: 1024px) {
+    padding-block: 2.75rem 1rem;
   }
 
-  /* Circular avatar-style items: a rounded, tinted "bubble" holding the image
-     or icon, with the title sitting below it rather than inside a card. */
-  .slide--cat-entry {
-    @apply flex flex-col items-center gap-3 h-auto p-0 bg-transparent border-0 shadow-none hover:shadow-none hover:text-inherit;
+  &__head {
+    margin-bottom: 1.5rem;
+    text-align: start;
+  }
 
-    &__media {
-      @apply flex shrink-0 items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-100 overflow-hidden transition-colors duration-300;
+  &__title {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--iqraa-ink);
+  }
+
+  &__desc {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--iqraa-muted);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* An item's image (a link's own, or a category's) fills the circle. */
-    img {
-      @apply w-full h-full rounded-full object-cover;
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
     }
+  }
+}
+
+.iqraa-need {
+  position: relative;
+  display: flex;
+  min-height: 15.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2rem 1.25rem 3.75rem;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  color: var(--iqraa-ink);
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 20px 34px -22px rgba(43, 18, 51, 0.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iqraa-primary);
+    outline-offset: 3px;
+  }
+
+  &--lavender {
+    background-color: #f0e4f7;
+    border-color: #e8d7f1;
+  }
+
+  &--peach {
+    background-color: #fcefe6;
+    border-color: #f7e3d4;
+  }
+
+  &--mint {
+    background-color: #e3f2f2;
+    border-color: #d4ecec;
+  }
+
+  &--violet {
+    background-color: #f3e7fa;
+    border-color: #ecdaf6;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 0.85rem;
+    color: var(--iqraa-primary);
 
     i {
-      @apply m-0 text-primary text-icon-lg;
+      margin: 0;
+      font-size: 3.1rem;
+      line-height: 1;
     }
 
-    h2 {
-      @apply text-sm font-bold text-gray-800 line-clamp-2;
-    }
-
-    &:hover {
-      .slide--cat-entry__media {
-        @apply bg-gray-200;
-      }
-
-      h2 {
-        @apply text-primary;
-      }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
   }
+
+  &__title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--iqraa-ink);
+  }
+
+  &__subtitle {
+    max-width: 16rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--iqraa-muted);
+  }
+
+  &__arrow {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: var(--iqraa-primary);
+    box-shadow: 0 4px 10px rgba(43, 18, 51, 0.08);
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+
+  &:hover &__arrow {
+    background-color: var(--iqraa-primary);
+    color: #ffffff;
+  }
+}
+
+/* The arrow points toward the inline end; flip it for LTR. */
+html[dir='ltr'] .iqraa-need__arrow svg {
+  transform: scaleX(-1);
 }
 
 .s-block--square-links {
@@ -1963,3 +2153,55 @@ html[dir='ltr'] .iqraa-path__cta i {
     @apply mt-2 text-sm leading-relaxed text-gray-500 line-clamp-2 lg:mt-3 lg:text-base;
   }
 }
+/* Compact discovery tiles */
+.iqraa-discover { padding: 2rem 0 0.5rem; }
+.iqraa-discover__head { margin-bottom: 1.25rem; }
+.iqraa-discover__title { margin: 0; font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 800; color: var(--iqraa-ink); }
+.iqraa-discover__desc { margin: 0.35rem 0 0; color: var(--iqraa-muted); }
+.iqraa-discover__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  @media (min-width: 640px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 1024px) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.iqraa-discover-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 9.5rem;
+  padding: 1.25rem 0.85rem 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -20px rgba(43,18,51,.28); text-decoration: none; }
+  &--lavender { background: #f2e8f7; border-color: #e8d9f0; }
+  &--peach { background: #fcf0e8; border-color: #f5e3d6; }
+  &--mint { background: #e6f3f2; border-color: #d7eceb; }
+  &--violet { background: #f4ebfa; border-color: #ebdef5; }
+}
+.iqraa-discover-tile__icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 3.5rem; height: 3.5rem; color: var(--iqraa-primary);
+  img { width: 100%; height: 100%; object-fit: contain; }
+  i { font-size: 2.2rem; line-height: 1; }
+}
+.iqraa-discover-tile__dot { width: 2.5rem; height: 2.5rem; border-radius: 999px; background: rgba(139,31,139,.12); }
+.iqraa-discover-tile__body { display: flex; flex-direction: column; gap: 0.15rem; }
+.iqraa-discover-tile__title { font-size: 0.92rem; font-weight: 800; color: var(--iqraa-ink); line-height: 1.4; }
+.iqraa-discover-tile__desc { font-size: 0.75rem; color: var(--iqraa-muted); line-height: 1.5; }
+.iqraa-discover-tile__arrow {
+  position: absolute; inset-block-end: 0.75rem; inset-inline-end: 0.75rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 999px; background: #fff; color: var(--iqraa-primary);
+  box-shadow: 0 3px 8px rgba(43,18,51,.08);
+  svg { width: 1rem; height: 1rem; }
+}
+html[dir='ltr'] .iqraa-discover-tile__arrow svg { transform: scaleX(-1); }
+
+.s-products-carousel__copy { display: flex; flex-direction: column; gap: 0.2rem; }
+.s-products-carousel__subtitle { margin: 0; font-size: 0.9rem; color: var(--iqraa-muted); }

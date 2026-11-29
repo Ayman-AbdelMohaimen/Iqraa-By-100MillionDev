@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo } from 'react';
 import { SallaQuickOrder } from '@salla.sa/twilight-components-react/quick-order';
 import { SallaOffer } from '@salla.sa/twilight-components-react/offer';
 import { SallaComments } from '@salla.sa/twilight-components-react/comments';
@@ -6,7 +6,7 @@ import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useProduct } from '@salla.sa/twilight-theme-engine/hooks/useProduct';
 import { useComments } from '@salla.sa/twilight-theme-engine/hooks/useComments';
-import { Breadcrumb, RenderWhenVisible } from '@salla.sa/twilight-theme-engine/common';
+import { Breadcrumb, RenderWhenVisible, Link } from '@salla.sa/twilight-theme-engine/common';
 import { PageBlocks } from '@salla.sa/twilight-theme-engine/home';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import type { ProductPageProps } from '@salla.sa/twilight-theme-engine/routes/product';
@@ -16,6 +16,7 @@ import { ProductEnhancedSections } from './ProductEnhancedSections';
 import { AddToCartForm } from './AddToCartForm';
 import { BlockHookSlot } from '../common';
 import { ProductsSlider } from '../home';
+import { useState } from 'react';
 
 /**
  * "Similar products" slider. A separate component (not inline in
@@ -23,7 +24,15 @@ import { ProductsSlider } from '../home';
  * `<Fragment>` and resets for free on every product → product navigation,
  * instead of needing a `useEffect` to reset it by hand.
  */
-function RelatedProducts({ productId, title }: { productId: number; title: string }) {
+function RelatedProducts({
+  productId,
+  title,
+  subtitle,
+}: {
+  productId: number;
+  title: string;
+  subtitle?: string;
+}) {
   // `null` until the related-products list resolves; `0` once we know there are
   // none — then the lazy `<section>` / `.container` wrapper is dropped entirely
   // rather than left empty in the DOM.
@@ -42,6 +51,7 @@ function RelatedProducts({ productId, title }: { productId: number; title: strin
               data={{
                 products: { source: 'related', source_value: productId },
                 title,
+                subtitle,
                 display_all_url: '',
               }}
               onResolve={setRelatedCount}
@@ -72,10 +82,6 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
   const { product } = useProduct(initialProduct);
   const { commentsKey } = useComments();
   const blockScope = useMemo(() => ({ product_id: product.id }), [product.id]);
-  // The "check compatibility" link opens the accessories tab, then the anchor
-  // scrolls the shopper to the PDP detail sections.
-  const [pdpTab, setPdpTab] = useState('overview');
-  useEffect(() => setPdpTab('overview'), [product.id]);
 
   // The Twig storefront bootstraps `salla.config` with `user.can_comment`; the
   // React SDK init doesn't, so it's `null` and `<salla-comment-form>` (and the
@@ -123,37 +129,44 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
         <HookSlot name="product:start" />
 
         <div className="flex flex-col items-start md:flex-row" id={`product-${product.id}`}>
-          <ProductGallery product={product} />
-
           <div className="main-content md:sticky md:overflow-hidden md:top-24 w-full md:w-2/4 md:pb-16">
             <HookSlot name="product:details.start" />
-            {/* Loader product: like Twig, the header price stays the unit price; only the SKU and barcode are live */}
+            {/* Live product keeps the buy-box price in sync with option changes. */}
             <ProductDetails
-              product={initialProduct}
+              product={product}
               sku={product.sku}
               barcode={product.barcode}
               showTags={theme.settings.show_tags}
-              onCheckCompatibility={() => setPdpTab('accessories')}
             />
             <HookSlot name="product:details.end" />
 
             <HookSlot name="product:single.form.start" />
             <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart} />
             <HookSlot name="product:single.form.end" />
+
+            <div className="pdp-post-form-ctas">
+              <Link to="/business" className="btn btn--outline pdp-post-form-cta">
+                {t('pages.product.help_choose', 'ساعدني على اختيار الجهاز')}
+              </Link>
+              <Link to="/devices" className="btn btn--outline pdp-post-form-cta">
+                {t('pages.product.compare_devices', 'المقارنة بين الأجهزة')}
+              </Link>
+            </div>
+
             {/* Twig renders this hook and its merchant blocks after the form */}
             <HookSlot name="product:single.description.end" context={{ product }} />
             <PageBlocks hook="product:single.description.end" scope={blockScope} />
 
             <SallaQuickOrder className="mt-5 md:-mb-2 block" />
           </div>
+
+          <ProductGallery product={product} />
         </div>
 
         <SallaOffer />
         <ProductEnhancedSections
           product={product}
           reviewCount={product.rating?.count}
-          activeTab={pdpTab}
-          onSelectTab={setPdpTab}
         />
       </div>
 
@@ -180,7 +193,40 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
         scope={blockScope}
       />
 
-      <RelatedProducts productId={product.id} title={t('pages.products.similar_products')} />
+      <RelatedProducts
+        productId={product.id}
+        title={t('pages.product.related_title', 'منتجات قد تناسبك أيضاً')}
+        subtitle={t(
+          'pages.product.related_subtitle',
+          'خيارات متوافقة مع أسلوب استخدامك واحتياجاتك اليومية'
+        )}
+      />
+
+      <section className="pdp-bottom-cta">
+        <div className="container">
+          <div className="pdp-bottom-cta__card">
+            <div>
+              <h2 className="pdp-bottom-cta__title">
+                {t('pages.product.bottom_cta_title', 'لم تتأكد بعد من اختيارك؟')}
+              </h2>
+              <p className="pdp-bottom-cta__desc">
+                {t(
+                  'pages.product.bottom_cta_desc',
+                  'تواصل معنا وسنساعدك في اختيار الجهاز الأنسب لاحتياجك.'
+                )}
+              </p>
+            </div>
+            <div className="pdp-bottom-cta__actions">
+              <Link to="/business" className="btn btn--primary pdp-bottom-cta__btn">
+                {t('pages.product.bottom_cta_help', 'ساعدني في الاختيار')}
+              </Link>
+              <Link to="/devices" className="btn btn--outline pdp-bottom-cta__btn">
+                {t('pages.product.bottom_cta_compare', 'المقارنة بين الأجهزة')}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* App-block hook `product.single.after_product_recommendations` — end of the product page */}
       <BlockHookSlot

@@ -118,7 +118,8 @@ registerHomeComponentConfig({
       `s-block s-block--enhanced-slider${data.in_container ? ' s-block--enhanced-slider-boxed' : ''}`,
   },
   'main-links': {
-    height: '112px',
+    // The "shop by need" tile grid (heading + 15.5rem tiles), not the old slider rail.
+    height: 'clamp(420px, 38vw, 470px)',
     placeholder: <SliderSkeleton />,
     // Keeps the engine entry's merge classes; theme config replaces, not merges.
     className: (data) => {

@@ -13,6 +13,7 @@ export interface ProductsSliderProps {
   data: {
     products?: { source?: ProductsListSource; source_value?: number | number[] | null };
     title?: string;
+    subtitle?: string;
     /** How many products the merchant chose to show; all the API returns when unset. */
     limit?: number | string;
     display_all_url?: string;
@@ -27,11 +28,22 @@ export interface ProductsSliderProps {
   onResolve?: (count: number) => void;
 }
 
-function ProductsHeading({ title, displayAllUrl }: { title?: string; displayAllUrl: string }) {
+function ProductsHeading({
+  title,
+  subtitle,
+  displayAllUrl,
+}: {
+  title?: string;
+  subtitle?: string;
+  displayAllUrl: string;
+}) {
   const { t } = useTranslation();
   return (
     <div className="s-products-carousel__head">
-      {title && <h2 className="s-products-carousel__title">{title}</h2>}
+      <div className="s-products-carousel__copy">
+        {title && <h2 className="s-products-carousel__title">{title}</h2>}
+        {subtitle && <p className="s-products-carousel__subtitle">{subtitle}</p>}
+      </div>
       {displayAllUrl && (
         <Link to={displayAllUrl} className="s-block__display-all">
           {t('blocks.home.display_all', 'View All')}
@@ -104,7 +116,7 @@ export function ProductsSlider({ data, onResolve }: ProductsSliderProps) {
   // products.
   if (isError || (isSuccess && items?.length === 0)) return null;
 
-  const { title } = data;
+  const { title, subtitle } = data;
   const displayAll = data.display_all_url;
   const displayAllUrl =
     displayAll &&
@@ -116,8 +128,8 @@ export function ProductsSlider({ data, onResolve }: ProductsSliderProps) {
       ? displayAll
       : '';
 
-  const heading = (title || displayAllUrl) && (
-    <ProductsHeading title={title} displayAllUrl={displayAllUrl} />
+  const heading = (title || subtitle || displayAllUrl) && (
+    <ProductsHeading title={title} subtitle={subtitle} displayAllUrl={displayAllUrl} />
   );
 
   return (

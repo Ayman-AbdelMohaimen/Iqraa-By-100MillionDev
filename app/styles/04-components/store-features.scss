@@ -2,21 +2,21 @@
 // Designed for compact, reusable display across Home, Product, and B2B pages.
 
 .store-features-container {
-  padding-block: 0.75rem;
+  padding-block: 1.5rem 0;
 }
 
+/* One soft-lavender trust bar with hairline dividers, as in the mockups. */
 .store-features-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.625rem;
-
-  @media (min-width: 640px) {
-    gap: 0.875rem;
-  }
+  background-color: var(--iqraa-lavender-soft);
+  border: 1px solid #f0e5f5;
+  border-radius: 1.25rem;
+  padding: 0.5rem 0.75rem;
 
   @media (min-width: 1024px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+    padding: 0.75rem 1rem;
   }
 }
 
@@ -24,26 +24,19 @@
   display: flex;
   align-items: center;
   flex-direction: row;
-  gap: 0.625rem;
-  background-color: var(--iqraa-ivory);
-  border: 1px solid rgba(90, 20, 140, 0.08);
-  border-radius: 0.75rem;
-  padding: 0.625rem 0.875rem;
-  min-height: 3.25rem;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 0.75rem;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  min-height: 3.75rem;
+  transition: color 0.25s ease;
   cursor: default;
 
-  &:hover {
-    background-color: var(--iqraa-ivory);
-    border-color: rgba(90, 20, 140, 0.22);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px -2px rgba(90, 20, 140, 0.08);
-  }
-
-  @media (min-width: 640px) {
-    padding: 0.75rem 1rem;
-    gap: 0.75rem;
-    min-height: 3.5rem;
+  @media (min-width: 1024px) {
+    & + & {
+      border-inline-start: 1px solid rgba(139, 31, 139, 0.16);
+    }
   }
 }
 
@@ -51,17 +44,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 0.5rem;
-  background-color: rgba(90, 20, 140, 0.08);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0;
+  background-color: transparent;
   color: var(--iqraa-primary);
   flex-shrink: 0;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease;
 
   .store-feature-card:hover & {
-    background-color: rgba(90, 20, 140, 0.16);
-    transform: scale(1.05);
+    transform: scale(1.08);
   }
 }
 
@@ -211,33 +203,25 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  line-height: 1.25;
+  line-height: 1.35;
 }
 
 .store-feature-title {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #1e1b26;
+  color: var(--iqraa-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-
-  @media (min-width: 640px) {
-    font-size: 0.875rem;
-  }
 }
 
 .store-feature-desc {
-  font-size: 0.6875rem;
-  color: #6b6377;
+  font-size: 0.75rem;
+  color: var(--iqraa-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 0.125rem;
-
-  @media (min-width: 640px) {
-    font-size: 0.75rem;
-  }
+  margin-top: 0.15rem;
 }
 
 // Override Twilight Engine's default bulky .s-block--store-features classes

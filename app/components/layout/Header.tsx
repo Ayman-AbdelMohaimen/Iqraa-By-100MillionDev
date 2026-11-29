@@ -7,8 +7,8 @@ import { SallaCartSummary } from '@salla.sa/twilight-components-react/cart-summa
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
-import { Image } from '@salla.sa/twilight-theme-engine/common';
-import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
+import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
+import { HeartIcon, MapPinIcon, SearchIcon, ShoppingCartIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
@@ -264,29 +264,45 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
             </a>
 
             {/* Center Search Bar Container (Desktop) */}
-            <div className="site-header__search-bar hidden md:flex flex-1 max-w-xl mx-6">
+            <div className="site-header__search-bar hidden md:flex">
               <button
                 type="button"
                 onClick={openSearch}
-                className="w-full flex items-center justify-between px-5 py-2.5 rounded-full bg-iqraa-ivory hover:bg-iqraa-lavender text-gray-500 border border-iqraa-lavender transition-all text-sm group"
+                className="group flex w-full items-center gap-3 rounded-full border border-iqraa-border bg-iqraa-lavender-soft px-5 py-2.5 text-start text-sm text-iqraa-muted transition-all hover:border-iqraa-primary/40 hover:bg-white"
                 aria-label={searchPlaceholder}
               >
-                <div className="flex items-center gap-3 text-gray-400 group-hover:text-gray-600">
-                  <SearchIcon className="w-4 h-4 text-primary" aria-hidden="true" />
-                  <span className="text-sm font-normal">{searchPlaceholder}</span>
-                </div>
-                <i className="sicon-search text-gray-400 group-hover:text-primary transition-colors" />
+                <SearchIcon className="h-4 w-4 shrink-0 text-iqraa-primary" aria-hidden="true" />
+                <span className="truncate text-sm font-normal">{searchPlaceholder}</span>
               </button>
             </div>
 
             <div className="site-header__actions">
-              <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action" />
+              <Link
+                to="/wishlist"
+                className="header-action header-action--labeled site-header__wishlist hidden md:inline-flex"
+                aria-label={t('blocks.header.wishlist', 'المفضلة')}
+              >
+                <HeartIcon aria-hidden="true" />
+                <span className="site-header__action-label">
+                  {t('blocks.header.wishlist', 'المفضلة')}
+                </span>
+              </Link>
+
+              <SallaUserMenu
+                showTrigger
+                showHeader
+                relativeDropdown
+                className="header-action header-action--user"
+              />
+
               {store?.scope && (
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
-              <SallaCartSummary className="header-action">
-                <ShoppingBagIcon slot="icon" aria-hidden="true" />
+
+              <SallaCartSummary className="header-action header-action--cart">
+                <ShoppingCartIcon slot="icon" aria-hidden="true" />
               </SallaCartSummary>
+
               <SearchButton label={searchLabel} className="md:hidden" />
             </div>
           </div>

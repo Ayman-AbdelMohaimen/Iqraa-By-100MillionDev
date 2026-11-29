@@ -217,7 +217,7 @@ describe('AddToCartForm sticky bar when sold out', () => {
       <AddToCartForm product={makeProduct({ is_out_of_stock: true, status: 'out' })} />
     );
     expect(bar(container).classList.contains('sticky-product-bar--sold-out')).toBe(true);
-    expect(container.querySelector('.out-of-stock:not(.hidden)')).toBeTruthy();
+    expect(container.querySelector('.sticky-product-bar__oos')).toBeTruthy();
   });
 
   it('keeps the "notify me" button for an out-and-notify product', () => {

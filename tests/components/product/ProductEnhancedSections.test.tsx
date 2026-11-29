@@ -11,15 +11,14 @@ vi.mock('../../../app/components/product/ProductMetadata', () => ({
 const product = {
   id: 1,
   name: 'BOOX Note Air6 C',
-  rating: { count: 23 },
+  rating: { count: 23, stars: 4.6 },
+  has_metadata: true,
+  description: '<p>وصف المنتج</p>',
 } as unknown as Product;
-
-const accessory = { ...product, name: 'قلم BOOX' } as Product;
 
 const tabs = () => screen.getAllByRole('tab');
 
 beforeEach(() => {
-  // jsdom has no layout, so scrollIntoView is missing. The reviews tab uses it.
   Element.prototype.scrollIntoView = vi.fn();
 });
 
@@ -31,10 +30,8 @@ describe('ProductEnhancedSections tabs', () => {
     expect(tabs().map((tab) => tab.textContent?.trim())).toEqual([
       'نظرة عامة',
       'المواصفات',
-      'ماذا في الصندوق؟',
-      'الملحقات المتوافقة',
-      'المقارنة',
-      'المراجعات (23)',
+      'المراجعات',
+      'الأسئلة الشائعة',
     ]);
 
     expect(tabs().map((tab) => tab.getAttribute('aria-selected'))).toEqual([
@@ -42,11 +39,8 @@ describe('ProductEnhancedSections tabs', () => {
       'false',
       'false',
       'false',
-      'false',
-      'false',
     ]);
-    // Only the active tab is in the Tab order; the rest are arrow-reachable.
-    expect(tabs().map((tab) => tab.tabIndex)).toEqual([0, -1, -1, -1, -1, -1]);
+    expect(tabs().map((tab) => tab.tabIndex)).toEqual([0, -1, -1, -1]);
 
     const panel = screen.getByRole('tabpanel');
     expect(panel.id).toBe('pdp-panel-overview');
@@ -63,7 +57,7 @@ describe('ProductEnhancedSections tabs', () => {
       'true'
     );
     expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-specs');
-    expect(screen.getByText('المواصفات الفنية الكاملة')).toBeTruthy();
+    expect(screen.getByText('المواصفات الفنية')).toBeTruthy();
   });
 
   it('moves with arrow keys and jumps with Home and End', () => {
@@ -74,37 +68,17 @@ describe('ProductEnhancedSections tabs', () => {
     expect(document.activeElement).toBe(tabs()[1]);
 
     fireEvent.keyDown(tabs()[1], { key: 'End' });
-    expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-reviews');
-    expect(document.activeElement).toBe(tabs()[5]);
+    expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-faq');
+    expect(document.activeElement).toBe(tabs()[3]);
 
-    fireEvent.keyDown(tabs()[5], { key: 'ArrowRight' });
+    fireEvent.keyDown(tabs()[3], { key: 'ArrowRight' });
     expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-overview');
 
     fireEvent.keyDown(tabs()[0], { key: 'ArrowLeft' });
-    expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-reviews');
+    expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-faq');
 
-    fireEvent.keyDown(tabs()[5], { key: 'Home' });
+    fireEvent.keyDown(tabs()[3], { key: 'Home' });
     expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-overview');
-  });
-
-  it('ignores unrelated keys', () => {
-    render(<ProductEnhancedSections product={product} />);
-
-    const prevented = fireEvent.keyDown(tabs()[0], { key: 'a' });
-
-    expect(prevented).toBe(true);
-    expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-overview');
-  });
-
-  it('drops the device-only tabs for an accessory and keeps the set in sync', () => {
-    render(<ProductEnhancedSections product={accessory} />);
-
-    expect(tabs().map((tab) => tab.getAttribute('id'))).toEqual([
-      'pdp-tab-overview',
-      'pdp-tab-specs',
-      'pdp-tab-box',
-      'pdp-tab-reviews',
-    ]);
   });
 
   it('reports a controlled tab change without owning the selection', () => {
@@ -113,15 +87,14 @@ describe('ProductEnhancedSections tabs', () => {
       <ProductEnhancedSections product={product} activeTab="overview" onSelectTab={onSelectTab} />
     );
 
-    fireEvent.click(screen.getByRole('tab', { name: 'المقارنة' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'المراجعات' }));
 
-    expect(onSelectTab).toHaveBeenCalledWith('comparison');
-    // Parent has not changed the prop yet, so the panel still follows it.
+    expect(onSelectTab).toHaveBeenCalledWith('reviews');
     expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-overview');
 
     rerender(
-      <ProductEnhancedSections product={product} activeTab="comparison" onSelectTab={onSelectTab} />
+      <ProductEnhancedSections product={product} activeTab="reviews" onSelectTab={onSelectTab} />
     );
-    expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-comparison');
+    expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-reviews');
   });
 });

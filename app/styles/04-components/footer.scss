@@ -24,6 +24,54 @@
     @apply flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-sm transition duration-300 hover:opacity-75;
   }
 
+  /* The approved footer is always the deep brand purple, whatever the
+     `footer_is_dark` setting says. The mobile account sheet keeps its own
+     light presentation (`--sheet`). */
+  &:not(.store-footer--sheet) {
+    background-color: var(--iqraa-footer);
+    color: rgba(255, 255, 255, 0.78);
+
+    > .store-footer__inner {
+      background-color: transparent !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .store-footer__desc,
+    .store-footer__contact-list a,
+    .store-footer__contacts a,
+    .store-footer__tax p,
+    .copyright-text {
+      color: rgba(255, 255, 255, 0.78) !important;
+    }
+
+    .store-footer__menu--stacked .s-menu-footer-item,
+    .store-footer__menu--inline .s-menu-footer-item {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .store-footer__menu--inline .s-menu-footer-item {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .s-menu-footer-item:hover {
+      color: #ffffff;
+    }
+
+    h3 {
+      color: #ffffff !important;
+    }
+
+    /* Full-colour mark → white, matching the official reverse variant. */
+    .store-footer__logo .iqraa-brand-logo__image {
+      filter: brightness(0) invert(1);
+    }
+
+    .social-link {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+  }
+
   /* Footer menu — `<salla-menu source="footer">` renders a bare
      `.s-menu-footer-list` of `.s-menu-footer-item` anchors (no list markup).
      Two presentations, picked by the modifier class `Footer` adds:

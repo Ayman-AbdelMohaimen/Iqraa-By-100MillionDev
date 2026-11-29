@@ -46,6 +46,21 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Image: (props: Record<string, unknown>) => (
     <img alt={String(props.alt ?? '')} src={String(props.src ?? '')} />
   ),
+  Link: ({
+    to,
+    children,
+    className,
+    'aria-label': ariaLabel,
+  }: {
+    to: string;
+    children?: React.ReactNode;
+    className?: string;
+    'aria-label'?: string;
+  }) => (
+    <a href={to} className={className} aria-label={ariaLabel}>
+      {children}
+    </a>
+  ),
 }));
 
 vi.mock('../../../app/components/layout/HeaderMainMenu', () => ({

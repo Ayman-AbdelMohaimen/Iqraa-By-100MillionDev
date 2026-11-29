@@ -1,4 +1,12 @@
-import { memo, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { SallaSlider } from '@salla.sa/twilight-components-react/slider';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { getCdnImageSrcSet, getCdnImageUrl } from '@salla.sa/twilight-theme-engine/utils/cdn-image';
@@ -218,86 +226,120 @@ export function SlideVideo({ url, poster }: { url?: string; poster?: string }) {
   );
 }
 
+/** One row of the white "read / write / learn…" card beside the hero device. */
+function HeroWord({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+  return (
+    <span className="iqraa-hero-word">
+      <span className="iqraa-hero-word-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="iqraa-hero-word-text">{children}</span>
+    </span>
+  );
+}
+
 function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean }) {
   return (
-    <div className="iqraa-hero-container container h-full relative z-10 flex items-center justify-between">
-      {/* Right Column: 4 Vertical Feature Pills (Desktop) */}
-      <div className="iqraa-hero-badges hidden lg:flex flex-col gap-3 shrink-0">
-        <div className="iqraa-hero-badge">
-          <span className="iqraa-hero-badge-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5A93" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          </span>
-          <span className="iqraa-hero-badge-text">تقنيات تدعم العربية</span>
-        </div>
-        <div className="iqraa-hero-badge">
-          <span className="iqraa-hero-badge-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5A93" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
-          </span>
-          <span className="iqraa-hero-badge-text">مناسبة للدراسة والعمل</span>
-        </div>
-        <div className="iqraa-hero-badge">
-          <span className="iqraa-hero-badge-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5A93" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          </span>
-          <span className="iqraa-hero-badge-text">أجهزة أصلية وضمان محلي</span>
-        </div>
-        <div className="iqraa-hero-badge">
-          <span className="iqraa-hero-badge-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5A93" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          </span>
-          <span className="iqraa-hero-badge-text">شحن سريع وآمن</span>
-        </div>
-      </div>
-
-      {/* Center Column: Main Headline + Subtitle + Dual CTAs */}
-      <div className="iqraa-hero-main text-right max-w-xl">
-        <h1 className="iqraa-hero-title iqraa-display font-bold text-iqraa-ink leading-tight mb-3">
-          {slide.title && slide.title.length > 3 ? (
-            slide.title
-          ) : (
-            <>
-              اقرأ
-              <span className="block text-iqraa-deep mt-1">حيث تبدأ المعرفة</span>
-            </>
-          )}
+    <div className="iqraa-hero-container container h-full relative z-10">
+      {/* Copy — the inline start side in Arabic (right). */}
+      <div className="iqraa-hero-main">
+        <span className="iqraa-hero-eyebrow">منصة اقرأ</span>
+        <h1 className="iqraa-hero-title iqraa-display font-bold text-iqraa-ink leading-tight">
+          {slide.title && slide.title.length > 3 ? slide.title : 'حيث تبدأ المعرفة'}
         </h1>
-        <p className="iqraa-hero-subtitle text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed mb-6">
-          {slide.description || slide.subtitle || 'اكتشف تقنيات القراءة والتعلم والإنتاجية، واختَر الجهاز الذي يناسب أسلوب حياتك.'}
+        <p className="iqraa-hero-subtitle">
+          {slide.description ||
+            slide.subtitle ||
+            'أجهزة القراءة الإلكترونية والكتابة الذكية، لتجربة أفضل في القراءة والدراسة والعمل.'}
         </p>
-        <div className="iqraa-hero-actions flex flex-wrap items-center gap-3">
-          <Link
-            to={slide.url || slide.link || '/latest-products'}
-            className="iqraa-hero-btn-primary"
-            {...(poster && { tabIndex: -1 })}
-          >
-            {slide.btnname?.trim() || 'تسوق جميع الأجهزة'} &larr;
-          </Link>
+        <div className="iqraa-hero-actions">
           <a
             href="#shop-by-need"
             className="iqraa-hero-btn-outline"
             {...(poster && { tabIndex: -1 })}
           >
-            دليل اختيار الجهاز
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m15 4 5 5" />
+              <path d="M4 20 18.5 5.5" />
+              <path d="M6 4v4M4 6h4M18 16v4M16 18h4" />
+            </svg>
+            ساعدني في اختيار جهازي
           </a>
+          <Link
+            to={slide.url || slide.link || '/latest-products'}
+            className="iqraa-hero-btn-primary"
+            {...(poster && { tabIndex: -1 })}
+          >
+            {slide.btnname?.trim() || 'تسوق الأجهزة الآن'}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </Link>
         </div>
       </div>
 
-      {/* Left Column: Device Presentation & Vertical Keywords */}
-      <div className="iqraa-hero-visual hidden md:flex items-center gap-6">
+      {/* Device + the white vertical-words card (far end in Arabic). */}
+      <div className="iqraa-hero-visual">
         <div className="iqraa-hero-device-wrapper">
           <img
             src="https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp"
-            alt="BOOX Note Device"
+            alt="جهاز BOOX للقراءة والكتابة"
             className="iqraa-hero-device-img"
             loading="eager"
           />
         </div>
         <div className="iqraa-hero-vertical-words">
-          <span>اقرأ</span>
-          <span>اكتب</span>
-          <span>تعلّم</span>
-          <span>ركّز</span>
-          <span>أنجز</span>
+          <HeroWord
+            icon={
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            }
+          >
+            اقرأ
+          </HeroWord>
+          <HeroWord
+            icon={
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            }
+          >
+            اكتب
+          </HeroWord>
+          <HeroWord
+            icon={
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+              </svg>
+            }
+          >
+            تعلّم
+          </HeroWord>
+          <HeroWord
+            icon={
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1" />
+              </svg>
+            }
+          >
+            ركّز
+          </HeroWord>
+          <HeroWord
+            icon={
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            }
+          >
+            أنجز
+          </HeroWord>
         </div>
       </div>
     </div>

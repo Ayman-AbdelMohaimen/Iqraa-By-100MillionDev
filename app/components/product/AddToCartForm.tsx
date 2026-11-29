@@ -13,12 +13,9 @@ import { SallaQuantityInput } from '@salla.sa/twilight-components-react/quantity
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { hapticImpact } from '@salla.sa/twilight-theme-engine/native-app';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
-import { getActiveCurrency } from '@salla.sa/twilight-theme-engine/api/client';
-import { CurrencySymbol } from '@salla.sa/twilight-theme-engine/common';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { usePriceBump } from '../../hooks/usePriceBump';
 import { ProductOptionsPanel, type PanelOption } from '../common/ProductOptionsPanel';
 
 /** The web component's `type="submit"` path skips its own loader, so drive the
@@ -232,53 +229,6 @@ function AttachmentsSection({
   );
 }
 
-/** Sale / starting-or-normal price, plus the out-of-stock message — the
- * left-hand side of the sticky bar's quantity row. */
-function StickyPriceDisplay({ product, priceBump }: { product: Product; priceBump: number }) {
-  const { t } = useTranslation();
-  // The API converts the amounts but still labels them in the store's own currency.
-  const priceCurrency = getActiveCurrency(product.currency);
-  const priceBumpClass = priceBump ? ' price-bump' : '';
-
-  return (
-    <>
-      <div
-        className={`price-wrapper flex items-center gap-4 whitespace-nowrap ${product.is_out_of_stock ? 'hidden' : ''}`}
-      >
-        <div
-          key={`sale-${priceBump}`}
-          className={`price_is_on_sale${priceBumpClass} space-x-2 rtl:space-x-reverse whitespace-nowrap ${product.is_on_sale ? '' : 'hidden'}`}
-        >
-          <span className="price-bump__now total-price text-red-800 font-bold text-xl inline-block">
-            {product.sale_price} <CurrencySymbol currency={priceCurrency} />
-          </span>
-          <span className="before-price text-gray-500 line-through">
-            {product.regular_price} <CurrencySymbol currency={priceCurrency} />
-          </span>
-        </div>
-        <div
-          key={`plain-${priceBump}`}
-          className={`starting-or-normal-price${priceBumpClass} gap-4 ${product.is_on_sale ? 'hidden' : 'flex'}`}
-        >
-          {product.starting_price && (
-            <span className="starting-price-title">{t('pages.products.starting_price')}</span>
-          )}
-          <span className="price-bump__now total-price font-bold text-xl inline-block">
-            {String(product.starting_price ?? product.price)}{' '}
-            <CurrencySymbol currency={priceCurrency} />
-          </span>
-        </div>
-      </div>
-
-      <div
-        className={`out-of-stock min-h-7 leading-7 text-base text-red-600 !opacity-50 font-bold ${product.is_out_of_stock ? 'scale-pulse' : 'hidden'}`}
-      >
-        {t('pages.products.out_of_stock')}
-      </div>
-    </>
-  );
-}
-
 /** A booking / hidden-quantity product always orders exactly one — post a
  * hidden `1` instead of the stepper. */
 function StickyQuantityField({ product }: { product: Product }) {
@@ -313,19 +263,20 @@ function StickyQuantityField({ product }: { product: Product }) {
   );
 }
 
-/** Live price + quantity stepper + the add-to-cart button itself. */
+/** Quantity stepper + the add-to-cart button, on one row. The live price sits
+ * in the buy box above (`ProductDetails` receives the live product), so the bar
+ * does not repeat it. */
 function StickyProductBar({
   product,
   stickyAddToCart,
-  priceBump,
   hasPreorder,
 }: {
   product: Product;
   stickyAddToCart?: boolean;
-  priceBump: number;
   hasPreorder: boolean;
 }) {
   const { store } = useTwilight();
+  const { t } = useTranslation();
   // The storefront API doesn't send `can_quick_buy` for a product, so gating on it
   // alone never shows the buy-now (+ Apple Pay) widget. Fall back to the store's
   // quick-purchase setting; the button itself still checks status, product type
@@ -343,47 +294,52 @@ function StickyProductBar({
     <section
       className={`sticky-product-bar bg-white${soldOut ? ' sticky-product-bar--sold-out' : ''}`}
     >
-      {/* Live price on the start side, quantity stepper on the end side
-          (replaces the standalone price section and the "Quantity" label). */}
-      <div className="sticky-product-bar__quantity center-between mb-5">
-        <StickyPriceDisplay product={product} priceBump={priceBump} />
+      {/* Quantity stepper and add-to-cart share one row, as in the approved
+          buy box. The live price is rendered above, in `ProductDetails`. */}
+      <div className="sticky-product-bar__buy-row">
         <StickyQuantityField product={product} />
+
+        <SallaAddProductButton
+          ref={addButtonRef}
+          {...(quickBuy ? { quickBuy: true } : {})}
+          {...(stickyAddToCart ? { supportStickyBar: true } : {})}
+          {...(product.is_require_shipping ? { requiredShipping: true } : {})}
+          {...(hasPreorder ? { hasPreOrder: true } : {})}
+          amount={
+            typeof product.base_currency_price === 'object'
+              ? product.base_currency_price.amount
+              : product.base_currency_price
+          }
+          className="sticky-product-bar__btn"
+          productStatus={product.status}
+          productType={product.type}
+          productId={product.id}
+          type="submit"
+          width="wide"
+          {...(product.notify_availability
+            ? {
+                ...(product.notify_availability.subscribed ? { isSubscribed: true } : {}),
+                channels: product.notify_availability.channels.join(','),
+                ...(product.notify_availability.subscribed_options
+                  ? {
+                      subscribedOptions: JSON.stringify(
+                        product.notify_availability.subscribed_options
+                      ),
+                    }
+                  : {}),
+                ...(product.notify_availability.options ? { notifyOptionsAvailability: true } : {}),
+              }
+            : {})}
+        >
+          {product.add_to_cart_label}
+        </SallaAddProductButton>
       </div>
 
-      <SallaAddProductButton
-        ref={addButtonRef}
-        {...(quickBuy ? { quickBuy: true } : {})}
-        {...(stickyAddToCart ? { supportStickyBar: true } : {})}
-        {...(product.is_require_shipping ? { requiredShipping: true } : {})}
-        {...(hasPreorder ? { hasPreOrder: true } : {})}
-        amount={
-          typeof product.base_currency_price === 'object'
-            ? product.base_currency_price.amount
-            : product.base_currency_price
-        }
-        className="mt-5 w-full sticky-product-bar__btn"
-        productStatus={product.status}
-        productType={product.type}
-        productId={product.id}
-        type="submit"
-        width="wide"
-        {...(product.notify_availability
-          ? {
-              ...(product.notify_availability.subscribed ? { isSubscribed: true } : {}),
-              channels: product.notify_availability.channels.join(','),
-              ...(product.notify_availability.subscribed_options
-                ? {
-                    subscribedOptions: JSON.stringify(
-                      product.notify_availability.subscribed_options
-                    ),
-                  }
-                : {}),
-              ...(product.notify_availability.options ? { notifyOptionsAvailability: true } : {}),
-            }
-          : {})}
-      >
-        {product.add_to_cart_label}
-      </SallaAddProductButton>
+      {product.is_out_of_stock && (
+        <p className="sticky-product-bar__oos">
+          {t('pages.products.out_of_stock', 'Out of stock')}
+        </p>
+      )}
     </section>
   );
 }
@@ -406,13 +362,6 @@ export function AddToCartForm({
 }: AddToCartFormProps) {
   const [activeCollapse, setActiveCollapse] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  // Replays the little pulse whenever the figures change (quantity / options).
-  const priceBump = usePriceBump(
-    product.sale_price,
-    product.price,
-    product.regular_price,
-    product.starting_price
-  );
 
   // Stop the add-to-cart spinner once the cart request resolves (either way).
   // Unsubscribe through the same `cart` reference `on*` used — `off*` finds the
@@ -512,7 +461,6 @@ export function AddToCartForm({
       <StickyProductBar
         product={product}
         stickyAddToCart={stickyAddToCart}
-        priceBump={priceBump}
         hasPreorder={hasPreorder}
       />
 

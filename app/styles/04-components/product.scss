@@ -1088,3 +1088,362 @@ salla-gifting {
   top: 0;
   z-index: 2;
 }
+
+/* =========================================================================
+   Vertical product card — approved home / listing / related card.
+   White surface, 1px hairline, square image well, centred copy, orange star
+   row, bold price and a full-width outline add-to-cart pill.
+   Scoped to the plain vertical layout so the special / full-image / minimal
+   layouts keep their own presentation.
+   ========================================================================= */
+.s-product-card-vertical:not(.s-product-card-special, .s-product-card-full-image, .s-product-card-minimal) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.85rem;
+  background-color: #ffffff;
+  border: 1px solid var(--iqraa-border);
+  border-radius: 1rem;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: #dcc9e6;
+    box-shadow: 0 18px 34px -26px rgba(43, 18, 51, 0.32);
+  }
+
+  .s-product-card-image {
+    flex: none;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #faf7fc;
+    aspect-ratio: 1 / 1;
+
+    > a {
+      display: block;
+      height: 100%;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.35rem;
+    }
+  }
+
+  .s-product-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0;
+    text-align: center;
+  }
+
+  .s-product-card-content-main {
+    order: 1;
+  }
+
+  .s-product-card-content-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--iqraa-ink);
+
+    a {
+      color: inherit;
+    }
+  }
+
+  .s-product-card-content-subtitle {
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--iqraa-muted);
+  }
+
+  /* Stars sit above the price, as in the approved card. */
+  .s-product-card-content-sub {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+  }
+
+  .s-product-card-rating {
+    order: -1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    color: var(--iqraa-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    /* The engine renders one icon + the numeric rating; the approved card
+       shows a five-star row, so replace the single glyph with a star row and
+       keep the rating value beside it. */
+    > i {
+      display: none;
+    }
+
+    &::before {
+      content: '★★★★★';
+      color: var(--iqraa-star);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+  }
+
+  .s-product-card-price,
+  .s-product-card-sale-price h4,
+  .s-product-card-starting-price h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--iqraa-ink);
+  }
+
+  .s-product-card-content-footer {
+    order: 3;
+    display: block;
+    margin-top: auto;
+    padding-top: 0.85rem;
+  }
+
+  /* The theme wishlist button is portalled into the footer; lift it back over
+     the image's inline-end corner. */
+  .s-product-card-content-footer > .s-product-card-wishlist-btn {
+    position: absolute;
+    inset-block-start: 1.15rem;
+    inset-inline-end: 1.15rem;
+    z-index: 3;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin: 0;
+
+    button,
+    .s-button-btn,
+    .s-button-element {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-color: #eadff0;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: var(--iqraa-primary);
+    }
+
+    &:hover button,
+    &:hover .s-button-btn,
+    &:hover .s-button-element {
+      background-color: #ffffff;
+      border-color: var(--iqraa-primary);
+    }
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .s-product-card-content-footer salla-add-product-button {
+    width: 100%;
+
+    .s-button-btn,
+    .s-button-element,
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      min-height: 2.35rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--iqraa-primary);
+      border-radius: 0.65rem;
+      background-color: #ffffff;
+      color: var(--iqraa-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .s-button-btn:hover,
+    .s-button-element:hover,
+    button:hover {
+      background-color: var(--iqraa-primary);
+      color: #ffffff;
+    }
+
+    i {
+      font-size: 1rem;
+    }
+  }
+}
+/* PDP buy box */
+.product-brand-pill {
+  margin-bottom: 0.65rem;
+  span {
+    display: inline-flex;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: #f3e8f6;
+    color: var(--iqraa-primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+}
+
+.pdp-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pdp-title {
+  margin: 0;
+  color: var(--iqraa-ink);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.pdp-subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--iqraa-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.pdp-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0.85rem 0 0.5rem;
+}
+
+.pdp-price {
+  &__sale, &__plain { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+  &__now { color: var(--iqraa-ink); font-size: 1.7rem; font-weight: 800; line-height: 1; }
+  &__sale .pdp-price__now { color: #b91c1c; }
+  &__was { color: #8b7b93; font-size: 0.95rem; text-decoration: line-through; }
+  &__from { color: var(--iqraa-muted); font-size: 0.85rem; }
+  .hidden { display: none !important; }
+}
+
+.pdp-stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--iqraa-success-bg);
+  color: var(--iqraa-success);
+  font-size: 0.78rem;
+  font-weight: 700;
+  &.is-out { background: #fdecec; color: #b91c1c; .pdp-stock-dot { background: #dc2626; } }
+}
+
+.pdp-stock-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.14);
+}
+
+.pdp-meta-rows {
+  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.4rem;
+  > div { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.85rem; }
+  dt { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--iqraa-muted); }
+  dd { margin: 0; color: var(--iqraa-ink); font-weight: 600; }
+}
+
+.pdp-availability {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.88rem;
+  span { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--iqraa-ink); }
+  button { color: var(--iqraa-primary); font-weight: 700; background: transparent; border: 0; }
+}
+
+.pdp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; font-size: 0.82rem; a { color: var(--iqraa-muted); text-decoration: underline; } }
+
+.pdp-quantity-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.83rem;
+  .is-sold { color: #b91c1c; }
+  .is-remaining { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--iqraa-success); font-weight: 600; }
+}
+
+.sticky-product-bar__buy-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.sticky-product-bar__buy-row salla-quantity-input { width: 9rem; }
+.sticky-product-bar__btn { width: 100%; }
+.sticky-product-bar__btn .s-button-btn,
+.sticky-product-bar__btn .s-button-element,
+.sticky-product-bar__btn button {
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--iqraa-primary) !important;
+  border-color: var(--iqraa-primary) !important;
+  font-weight: 800;
+}
+.sticky-product-bar__oos { margin-top: 0.75rem; color: #b91c1c; font-weight: 700; }
+
+.pdp-post-form-ctas {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.pdp-post-form-cta {
+  width: 100%;
+  justify-content: center;
+  min-height: 2.85rem;
+  border-radius: 0.75rem;
+  border-color: #dcc9e6;
+  color: var(--iqraa-primary);
+  font-weight: 700;
+  background: #fff;
+}
+
+.pdp-bottom-cta { padding: 1rem 0 2.5rem; }
+.pdp-bottom-cta__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--iqraa-lavender-soft);
+  border: 1px solid #eadff0;
+  @media (min-width: 768px) { flex-direction: row; align-items: center; justify-content: space-between; padding: 2rem; }
+}
+.pdp-bottom-cta__title { margin: 0; font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 800; color: var(--iqraa-ink); }
+.pdp-bottom-cta__desc { margin: 0.4rem 0 0; color: var(--iqraa-muted); line-height: 1.8; }
+.pdp-bottom-cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.pdp-bottom-cta__btn { min-height: 2.85rem; border-radius: 0.75rem; font-weight: 700; }
+.pdp-bottom-cta__btn.btn--primary { background: var(--iqraa-primary); border-color: var(--iqraa-primary); color: #fff; }
+.pdp-bottom-cta__btn.btn--outline { background: #fff; border-color: #dcc9e6; color: var(--iqraa-primary); }

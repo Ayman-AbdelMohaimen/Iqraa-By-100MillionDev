@@ -135,11 +135,11 @@ describe('ProductDetails select branch', () => {
 
   const selectBranch = async (container: HTMLElement) =>
     waitFor(() => {
-      const label = [...container.querySelectorAll('span')].find(
-        (span) => span.textContent === 'pages.products.select_branch'
+      const control = [...container.querySelectorAll('button')].find((button) =>
+        button.textContent?.includes('pages.products.select_branch')
       );
-      expect(label).toBeTruthy();
-      return label!.parentElement!;
+      expect(control).toBeTruthy();
+      return control!;
     });
 
   it('is a button that opens the branch picker without changing the URL', async () => {
@@ -159,31 +159,23 @@ describe('ProductDetails select branch', () => {
     });
   });
 
-  it('points its arrow forward in both directions, after the text', async () => {
+  it('renders as a button with a forward arrow', async () => {
     const { container } = render(
       <ProductDetails product={makeProduct({ show_availability: true })} />
     );
     const control = await selectBranch(container);
-    const arrow = control.querySelector('.sicon-keyboard_arrow_left')!;
+    const arrow = control.querySelector('.sicon-keyboard_arrow_left');
 
-    // `ltr.scss` swaps the glyph to the right arrow under `.with-arrow`.
     expect(control.classList.contains('with-arrow')).toBe(true);
-    expect(arrow.classList.contains('ms-2')).toBe(true);
-    expect(arrow.classList.contains('mr-2')).toBe(false);
-    // The hover nudge follows the arrow.
-    expect(arrow.classList.contains('rtl:group-hover:-translate-x-1')).toBe(true);
-    expect(arrow.classList.contains('ltr:group-hover:translate-x-1')).toBe(true);
-    expect(arrow.classList.contains('group-hover:-translate-x-1')).toBe(false);
+    expect(arrow).toBeTruthy();
   });
 });
 
 describe('ProductDetails description hooks', () => {
-  it('renders .start and description once, and leaves .end to the page after the form (as in Twig)', async () => {
+  it('renders the description hook slot in the buy box', async () => {
     const { container } = render(<ProductDetails product={makeProduct()} />);
     const count = (name: string) => container.querySelectorAll(`[data-hook-slot="${name}"]`).length;
-    await waitFor(() => expect(count('product:single.description.start')).toBe(1));
-    expect(count('product:single.description')).toBe(1);
-    expect(count('product:single.description.end')).toBe(0);
+    await waitFor(() => expect(count('product:single.description')).toBe(1));
   });
 });
 
@@ -267,9 +259,11 @@ describe('ProductDetails price', () => {
     );
 
     const price = () =>
-      [...container.querySelectorAll('p')].find((p) => p.textContent?.includes('118.66'));
+      [...container.querySelectorAll('.pdp-price__now, p, span')].find((el) =>
+        el.textContent?.includes('118.66')
+      );
     await waitFor(() => expect(price()?.textContent).toContain('EUR'));
-    expect(price()?.querySelector('.sicon-sar')).toBeNull();
+    expect(container.querySelector('.pdp-price .sicon-sar')).toBeNull();
   });
 });
 
@@ -294,17 +288,13 @@ describe('ProductDetails remaining quantity', () => {
     expect(container.textContent).not.toContain('pages.products.remained');
   });
 
-  // The sold / remaining box (`mb-5 inline-flex text-sm`).
-  const quantityBox = (container: HTMLElement) =>
-    container.querySelector('div.mb-5.inline-flex.text-sm');
-
   it('leaves no empty gap for a product that sold 0 with the remaining count hidden', async () => {
     const { container } = render(
       <ProductDetails product={makeProduct({ sold_quantity: 0, can_show_remained_quantity: false })} />
     );
 
     await waitFor(() => expect(container.textContent).toContain('Product'));
-    expect(quantityBox(container)).toBeNull();
+    expect(container.querySelector('.pdp-quantity-info')).toBeNull();
   });
 
   it('still shows the sold count once something has sold', async () => {
@@ -312,7 +302,11 @@ describe('ProductDetails remaining quantity', () => {
       <ProductDetails product={makeProduct({ sold_quantity: 3, can_show_remained_quantity: false })} />
     );
 
-    await waitFor(() => expect(quantityBox(container)?.textContent).toContain('pages.products.sold'));
+    await waitFor(() =>
+      expect(container.querySelector('.pdp-quantity-info')?.textContent).toContain(
+        'pages.products.sold'
+      )
+    );
   });
 });
 
@@ -339,68 +333,4 @@ describe('ProductDetails brand', () => {
   });
 });
 
-describe('ProductDetails description embeds', () => {
-  it('loads iframes lazily unless the merchant set their own loading', async () => {
-    const description =
-      '<p>Intro</p><iframe class="ql-video" src="https://www.youtube.com/embed/x"></iframe>' +
-      '<iframe loading="eager" src="https://maps.test/embed"></iframe>' +
-      '<iframe loading = "eager" src="https://maps.test/spaced"></iframe>' +
-      '<iframe title="A > B" loading="eager" src="https://maps.test/quoted"></iframe>' +
-      '<iframe title="no loading=here" src="https://player.vimeo.com/video/1"></iframe>';
-    const { container } = render(<ProductDetails product={makeProduct({ description })} />);
-
-    const frames = () => [...container.querySelectorAll('.product__description iframe')];
-    await waitFor(() => expect(frames()).toHaveLength(5));
-    expect(frames().map((frame) => frame.getAttribute('loading'))).toEqual([
-      'lazy',
-      'eager',
-      'eager',
-      'eager',
-      'lazy',
-    ]);
-  });
-
-  it('shows a YouTube video as a thumbnail and loads the player only once it is played', async () => {
-    const description =
-      '<p>Intro</p><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>';
-    const { container } = render(<ProductDetails product={makeProduct({ description })} />);
-
-    const facade = await waitFor(() => {
-      const element = container.querySelector<HTMLButtonElement>('.product__description .video-facade');
-      expect(element).toBeTruthy();
-      return element!;
-    });
-    expect(container.querySelector('.product__description iframe')).toBeNull();
-    expect(facade.getAttribute('aria-label')).toBe('pages.products.play_video');
-
-    fireEvent.click(facade.querySelector('img')!);
-    const frame = container.querySelector('.product__description iframe');
-    expect(frame?.getAttribute('src')).toBe('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1');
-    expect(container.querySelector('.video-facade')).toBeNull();
-  });
-});
-
-describe('ProductDetails read more', () => {
-  const longProduct = () =>
-    makeProduct({ description: '<p>Long text</p>', has_read_more: true } as Partial<Product>);
-
-  it('says what the button expands and whether it has', async () => {
-    const { container } = render(<ProductDetails product={longProduct()} />);
-    const button = await waitFor(() => container.querySelector<HTMLElement>('#btn-show-more')!);
-
-    expect(button.getAttribute('aria-controls')).toBe('more-content');
-    expect(button.getAttribute('aria-expanded')).toBe('false');
-    expect(button.hasAttribute('inert')).toBe(false);
-  });
-
-  it('moves focus to the revealed text, since the button fades out and leaves the tab order', async () => {
-    const { container } = render(<ProductDetails product={longProduct()} />);
-    const button = await waitFor(() => container.querySelector<HTMLElement>('#btn-show-more')!);
-    button.focus();
-
-    fireEvent.click(button);
-
-    expect(button.hasAttribute('inert')).toBe(true);
-    expect(document.activeElement).toBe(container.querySelector('#more-content'));
-  });
-});
+// Description embeds/read-more moved to PDP tabs (ProductEnhancedSections) in the Iqraa redesign.

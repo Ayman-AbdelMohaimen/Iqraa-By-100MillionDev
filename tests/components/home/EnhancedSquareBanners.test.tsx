@@ -33,93 +33,46 @@ const banners = [
   { image: 'five.jpg', url: '/offers', title: 'الباقات والعروض', description: 'باقة واحدة' },
 ];
 
-const paths = (container: HTMLElement) =>
-  Array.from(container.querySelectorAll<HTMLElement>('.iqraa-path'));
-
-describe('EnhancedSquareBanners — discovery paths', () => {
+describe('EnhancedSquareBanners — discovery tiles', () => {
   it('renders nothing when the merchant has not added any paths', () => {
     const { container } = render(<EnhancedSquareBanners data={{ banners: [] }} />);
     expect(container.firstChild).toBeNull();
   });
 
-  it('renders a flat numbered list, not the old card mosaic or photo grid', () => {
-    const { container } = render(<EnhancedSquareBanners data={{ banners }} />);
-    expect(container.querySelector('.enhanced-square-banners-mosaic')).toBeNull();
-    expect(container.querySelector('.banner-entry')).toBeNull();
-    expect(container.querySelectorAll('.iqraa-path__link')).toHaveLength(5);
-    expect(paths(container).map((el) => el.querySelector('.iqraa-path__number')?.textContent)).toEqual([
-      '01',
-      '02',
-      '03',
-      '04',
-      '05',
-    ]);
-  });
-
-  it('uses the approved section heading and description from the editor, with brand fallbacks', () => {
+  it('renders compact discovery tiles with title and description', () => {
     const { container, getByText } = render(
-      <EnhancedSquareBanners
-        data={{ banners, title: 'مسارات الاكتشاف', description: 'خمس طرق سريعة' }}
-      />
+      <EnhancedSquareBanners data={{ banners, title: 'اكتشف المزيد', description: 'خمس طرق سريعة' }} />
     );
-    expect(getByText('مسارات الاكتشاف').tagName).toBe('H2');
-    expect(container.querySelector('.iqraa-paths__desc')?.textContent).toBe('خمس طرق سريعة');
-
-    const fallback = render(<EnhancedSquareBanners data={{ banners }} />);
-    expect(fallback.container.querySelector('.iqraa-paths__title')?.textContent).toBe(
-      'مسارات الاكتشاف في اقرأ'
-    );
-    expect(fallback.container.querySelector('.iqraa-paths__desc')?.textContent).toContain(
-      'خمس طرق سريعة'
-    );
+    expect(container.querySelector('.iqraa-discover')).toBeTruthy();
+    expect(getByText('اكتشف المزيد').tagName).toBe('H2');
+    expect(container.querySelector('.iqraa-discover__desc')?.textContent).toBe('خمس طرق سريعة');
+    expect(container.querySelectorAll('.iqraa-discover-tile')).toHaveLength(5);
   });
 
-  it('renders each path as a link with a contained image, caption and CTA', () => {
+  it('renders each tile as a link with image, title, description and arrow', () => {
     const { container } = render(<EnhancedSquareBanners data={{ banners }} />);
-    const first = paths(container)[0];
-    expect(first.querySelector('a')?.getAttribute('href')).toBe('/one');
-    const image = first.querySelector<HTMLImageElement>('.iqraa-path__image')!;
-    expect(image.getAttribute('src')).toBe('one.jpg');
-    expect(image.getAttribute('alt')).toBe('');
-    expect(image.getAttribute('loading')).toBe('lazy');
-    expect(first.querySelector('.iqraa-path__title')?.textContent).toBe('وصل حديثاً');
-    expect(first.querySelector('.iqraa-path__desc')?.textContent).toBe('أحدث الأجهزة');
-    expect(first.querySelector('.iqraa-path__cta')?.textContent).toContain('اكتشف الآن');
+    const first = container.querySelectorAll('.iqraa-discover-tile')[0];
+    expect(first.getAttribute('href')).toBe('/one');
+    const image = first.querySelector('img');
+    expect(image?.getAttribute('src')).toContain('one.jpg');
+    expect(image?.getAttribute('alt')).toBe('');
+    expect(first.querySelector('.iqraa-discover-tile__title')?.textContent).toBe('وصل حديثاً');
+    expect(first.querySelector('.iqraa-discover-tile__desc')?.textContent).toBe('أحدث الأجهزة');
+    expect(first.querySelector('.iqraa-discover-tile__arrow')).toBeTruthy();
   });
 
-  it('marks the first path as the lead and reflects the number of paths in the class', () => {
-    const { container } = render(<EnhancedSquareBanners data={{ banners }} />);
-    expect(container.querySelector('.iqraa-paths')?.classList.contains('iqraa-paths--5')).toBe(true);
-    expect(paths(container)[0].classList.contains('iqraa-path--lead')).toBe(true);
-    expect(paths(container)[1].classList.contains('iqraa-path--lead')).toBe(false);
-
-    const two = render(<EnhancedSquareBanners data={{ banners: banners.slice(0, 2) }} />);
-    expect(two.container.querySelector('.iqraa-paths')?.classList.contains('iqraa-paths--2')).toBe(
-      true
-    );
-  });
-
-  it('names an untitled path by its description, or by the CTA when it has no text', () => {
+  it('falls back to icon or dot when no image is provided', () => {
     const { container } = render(
-      <EnhancedSquareBanners
-        data={{
-          banners: [
-            { image: 'a.jpg', url: '/a', description: 'وصف فقط' },
-            { image: 'b.jpg', url: '/b' },
-          ],
-        }}
-      />
+      <EnhancedSquareBanners data={{ banners: [{ url: '/a', title: 'بلا صورة', icon: 'sicon-star' }] }} />
     );
-    const [described, bare] = Array.from(container.querySelectorAll('.iqraa-path__link'));
-    expect(described.hasAttribute('aria-label')).toBe(false);
-    expect(bare.getAttribute('aria-label')).toBe('اكتشف الآن');
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('i')?.className).toContain('sicon-star');
   });
 
-  it('omits the image when the merchant has not uploaded one', () => {
+  it('limits discovery tiles to five items', () => {
     const { container } = render(
-      <EnhancedSquareBanners data={{ banners: [{ url: '/a', title: 'بلا صورة' }] }} />
+      <EnhancedSquareBanners data={{ banners: [...banners, { url: '/six', title: 'سادس' }] }} />
     );
-    expect(container.querySelector('.iqraa-path__image')).toBeNull();
-    expect(container.querySelector('.iqraa-path__number')?.textContent).toBe('01');
+    expect(container.querySelectorAll('.iqraa-discover-tile')).toHaveLength(5);
   });
 });

@@ -143,6 +143,103 @@ function BrandHeader({ source }: { source: ProductListLoaderData['source'] }) {
   );
 }
 
+function CategoryHero({
+  title,
+  description,
+  image,
+}: {
+  title: string;
+  description?: string;
+  image?: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <section className="iqraa-category-hero">
+      <div className="iqraa-category-hero__content">
+        <p className="iqraa-category-hero__eyebrow">
+          {t('pages.categories.eyebrow', 'تصفح المجموعة')}
+        </p>
+        <h1 className="iqraa-category-hero__title" id="page-main-title">
+          {title}
+        </h1>
+        <p className="iqraa-category-hero__desc">
+          {description ||
+            t(
+              'pages.categories.hero_desc',
+              'اكتشف منتجات مختارة بعناية لتجربة قراءة وكتابة أكثر تركيزاً وراحة.'
+            )}
+        </p>
+      </div>
+
+      {image && (
+        <div className="iqraa-category-hero__media" aria-hidden="true">
+          <Image
+            src={image}
+            alt=""
+            width={520}
+            height={320}
+            className="iqraa-category-hero__image"
+            objectFit="contain"
+            noWrapper
+          />
+        </div>
+      )}
+    </section>
+  );
+}
+
+function CategoryBenefits() {
+  const { t } = useTranslation();
+  const items = [
+    {
+      icon: 'truck',
+      title: t('pages.product.trust.shipping', 'شحن مجاني'),
+      desc: t('pages.product.trust.shipping_desc', 'على الأجهزة المؤهلة'),
+    },
+    {
+      icon: 'shield',
+      title: t('pages.product.trust.warranty', 'ضمان رسمي'),
+      desc: t('pages.product.trust.warranty_desc', 'من الوكيل المعتمد'),
+    },
+    {
+      icon: 'support',
+      title: t('pages.product.trust.support', 'دعم فني عربي'),
+      desc: t('pages.product.trust.support_desc', 'قبل وبعد الشراء'),
+    },
+    {
+      icon: 'payment',
+      title: t('pages.product.trust.payment', 'دفع آمن'),
+      desc: t('pages.product.trust.payment_desc', 'ومتعدد الوسائل'),
+    },
+  ];
+
+  const icon = (name: string) => {
+    if (name === 'truck')
+      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>;
+    if (name === 'shield')
+      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
+    if (name === 'support')
+      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>;
+    return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>;
+  };
+
+  return (
+    <div className="iqraa-category-benefits">
+      {items.map((item) => (
+        <div key={item.title} className="iqraa-category-benefits__item">
+          <span className="iqraa-category-benefits__icon" aria-hidden="true">
+            {icon(item.icon)}
+          </span>
+          <div>
+            <strong>{item.title}</strong>
+            <span>{item.desc}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** The mobile title bar's height (`.mobile-page-title`, `h-12`); the toolbar pins below it. */
 const TITLE_BAR_PX = 48;
 
@@ -203,6 +300,7 @@ function CatalogToolbar({
   sortOptionsWithTrans,
   currentSortLabel,
   onSortChange,
+  count,
 }: {
   showFilters: boolean;
   filtersHidden: '0' | '1';
@@ -214,35 +312,42 @@ function CatalogToolbar({
   sortOptionsWithTrans: ReturnType<typeof sortOptions>;
   currentSortLabel: string | undefined;
   onSortChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  count: number;
 }) {
   const { t } = useTranslation();
 
   return (
     <div className="s-catalog-toolbar">
-      {showFilters && (
-        <div className="s-catalog-toolbar__group s-catalog-toolbar__filters">
-          <button
-            type="button"
-            className="s-catalog-toolbar__filters-toggle hidden md:inline-flex"
-            aria-pressed={filtersHidden === '1'}
-            onClick={onToggleFiltersHidden}
-          >
-            <FilterHorizontalIcon aria-hidden="true" />
-            {filtersHidden === '1'
-              ? t('blocks.catalog.show_filters', 'Show filters')
-              : t('blocks.catalog.hide_filters', 'Hide filters')}
-          </button>
+      <div className="s-catalog-toolbar__group s-catalog-toolbar__start">
+        {showFilters && (
+          <div className="s-catalog-toolbar__filters">
+            <button
+              type="button"
+              className="s-catalog-toolbar__filters-toggle hidden md:inline-flex"
+              aria-pressed={filtersHidden === '1'}
+              onClick={onToggleFiltersHidden}
+            >
+              <FilterHorizontalIcon aria-hidden="true" />
+              {filtersHidden === '1'
+                ? t('blocks.catalog.show_filters', 'Show filters')
+                : t('blocks.catalog.hide_filters', 'Hide filters')}
+            </button>
 
-          <button
-            type="button"
-            onClick={onOpenMobileFilters}
-            className="s-catalog-toolbar__filters-trigger md:hidden"
-            aria-label={t('pages.categories.filters', 'Filters')}
-          >
-            <FilterHorizontalIcon aria-hidden="true" />
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={onOpenMobileFilters}
+              className="s-catalog-toolbar__filters-trigger md:hidden"
+              aria-label={t('pages.categories.filters', 'Filters')}
+            >
+              <FilterHorizontalIcon aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        <p className="s-catalog-toolbar__count">
+          {t('pages.categories.showing_count', '{{count}} منتج', { count })}
+        </p>
+      </div>
 
       <div className="s-catalog-toolbar__group s-catalog-toolbar__options">
         <div
@@ -537,6 +642,16 @@ export function ProductListPage({
 
       <BrandHeader source={source} />
 
+      {!isBrand && (
+        <CategoryHero
+          title={page.title || t('common.titles.products', 'المنتجات')}
+          description={(source.entity as { description?: string } | undefined)?.description}
+          image={(source.entity as { image?: string; banner?: string } | undefined)?.image}
+        />
+      )}
+
+      <CategoryBenefits />
+
       <HookSlot name="product:list.start" />
 
       {/* App-block hook `product.index.before_products_group_with_filter` — above the listing */}
@@ -547,9 +662,11 @@ export function ProductListPage({
         scope={blockScope}
       />
 
-      <h1 className="font-bold text-xl mb-4" id="page-main-title">
-        {isBrand ? t('common.titles.products') : page.title}
-      </h1>
+      {isBrand && (
+        <h1 className="font-bold text-xl mb-4" id="page-main-title">
+          {t('common.titles.products', 'المنتجات')}
+        </h1>
+      )}
 
       {/* Toolbar — one bar: filter show/hide at the start, options at the end */}
       <MobileStickyToolbar>
@@ -564,6 +681,7 @@ export function ProductListPage({
           sortOptionsWithTrans={sortOptionsWithTrans}
           currentSortLabel={currentSortLabel}
           onSortChange={handleSortChange}
+          count={shownProducts.length}
         />
       </MobileStickyToolbar>
 

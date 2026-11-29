@@ -3,20 +3,17 @@ import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import { MainLinks } from '../../../app/components/home/MainLinks';
 
-// Mock the sub-path exports
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Link: ({
     to,
     children,
     className,
-    target,
   }: {
     to: string;
     children?: React.ReactNode;
     className?: string;
-    target?: string;
   }) => (
-    <a href={to} className={className} target={target}>
+    <a href={to} className={className}>
       {children}
     </a>
   ),
@@ -24,8 +21,8 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
 
 describe('MainLinks', () => {
   const mockLinks = [
-    { url: '/cat1', icon: 'sicon-cat1', title: 'Category 1' },
-    { url: '/cat2', icon: 'sicon-cat2', title: 'Category 2' },
+    { url: '/cat1', icon: 'sicon-cat1', title: 'Category 1', description: 'Desc 1' },
+    { url: '/cat2', icon: 'sicon-cat2', title: 'Category 2', description: 'Desc 2' },
   ];
 
   const mockCategories = [
@@ -33,27 +30,22 @@ describe('MainLinks', () => {
     { url: '/cat2', name: 'Category 2', image: 'cat2.jpg' },
   ];
 
-  it('renders SallaSlider with carousel type', () => {
-    const { container } = render(<MainLinks data={{ links: mockLinks, position: 1 }} />);
-    const slider = container.querySelector('salla-slider');
-    expect(slider?.getAttribute('type')).toBe('carousel');
-    expect(slider?.getAttribute('id')).toBe('main-links-1');
-    expect(slider?.getAttribute('controls-outer')).toBe('true');
-    expect(slider?.getAttribute('show-controls')).toBe('false');
+  it('renders a static needs grid with section heading', () => {
+    const { container } = render(<MainLinks data={{ links: mockLinks, title: 'تسوق حسب احتياجك' }} />);
+    expect(container.querySelector('.iqraa-needs')).toBeTruthy();
+    expect(container.querySelector('.iqraa-needs__grid')).toBeTruthy();
+    expect(container.querySelector('#iqraa-needs-title')?.textContent).toBe('تسوق حسب احتياجك');
+    expect(container.querySelector('salla-slider')).toBeNull();
   });
 
-  it('centers links that fit without scrolling instead of leaving them at the start edge', () => {
+  it('renders link items with icon, title, subtitle and url', () => {
     const { container } = render(<MainLinks data={{ links: mockLinks }} />);
-    const config = JSON.parse(
-      container.querySelector('salla-slider')?.getAttribute('slider-config') ?? '{}'
-    );
-    expect(config.centerInsufficientSlides).toBe(true);
-  });
-
-  it('renders links with icon', () => {
-    const { container } = render(<MainLinks data={{ links: mockLinks }} />);
-    const icon = container.querySelector('.slide--cat-entry i');
-    expect(icon?.className).toBe('sicon-cat1');
+    const items = container.querySelectorAll('.iqraa-need');
+    expect(items).toHaveLength(2);
+    expect(items[0].getAttribute('href')).toBe('/cat1');
+    expect(items[0].querySelector('i')?.className).toContain('sicon-cat1');
+    expect(items[0].querySelector('.iqraa-need__title')?.textContent).toBe('Category 1');
+    expect(items[0].querySelector('.iqraa-need__subtitle')?.textContent).toBe('Desc 1');
   });
 
   it("shows a link's image instead of its icon", () => {
@@ -67,49 +59,30 @@ describe('MainLinks', () => {
         }}
       />
     );
-    const [withImage, withIcon] = Array.from(container.querySelectorAll('.slide--cat-entry'));
+    const [withImage, withIcon] = Array.from(container.querySelectorAll('.iqraa-need'));
     const img = withImage.querySelector('img');
-    expect(img?.getAttribute('src')).toBe('perfume.png');
+    expect(img?.getAttribute('src')).toContain('perfume.png');
     expect(withImage.querySelector('i')).toBeNull();
-    // No image: the icon, as before.
     expect(withIcon.querySelector('img')).toBeNull();
-    expect(withIcon.querySelector('i')?.className).toBe('sicon-gift');
-  });
-
-  it('renders links with title', () => {
-    const { container } = render(<MainLinks data={{ links: mockLinks }} />);
-    const title = container.querySelector('.slide--cat-entry h2');
-    expect(title?.textContent).toBe('Category 1');
+    expect(withIcon.querySelector('i')?.className).toContain('sicon-gift');
   });
 
   it('renders categories when show_cats is true', () => {
     const { container } = render(
       <MainLinks data={{ categories: mockCategories, show_cats: true }} />
     );
-    const items = container.querySelectorAll('.slide--one-eighth');
+    const items = container.querySelectorAll('.iqraa-need');
     expect(items.length).toBe(2);
+    expect(items[1].querySelector('img')?.getAttribute('src')).toContain('cat2.jpg');
   });
 
-  it('renders category with image', () => {
+  it('names an image item once by the visible title', () => {
     const { container } = render(
-      <MainLinks data={{ categories: mockCategories, show_cats: true }} />
+      <MainLinks data={{ links: [{ url: '/perfume', image: 'perfume.png', title: 'Perfume' }] }} />
     );
-    const img = container.querySelector('.slide--cat-entry img');
-    expect(img?.getAttribute('src')).toBe('cat2.jpg');
-  });
-
-  it.each([
-    ['link', { links: [{ url: '/perfume', image: 'perfume.png', title: 'Perfume' }] }],
-    [
-      'category',
-      { categories: [{ url: '/perfume', image: 'perfume.png', name: 'Perfume' }], show_cats: true },
-    ],
-  ])('names a %s with an image once, by the title shown beside it', (_kind, data) => {
-    const { container } = render(<MainLinks data={data} />);
-    const entry = container.querySelector('.slide--cat-entry')!;
-    // An empty alt leaves the image out of the link's name ("Perfume", not "Perfume Perfume").
+    const entry = container.querySelector('.iqraa-need')!;
     expect(entry.querySelector('img')?.getAttribute('alt')).toBe('');
-    expect(entry.querySelector('h2')?.textContent).toBe('Perfume');
+    expect(entry.querySelector('.iqraa-need__title')?.textContent).toBe('Perfume');
   });
 
   it('returns null when no links', () => {

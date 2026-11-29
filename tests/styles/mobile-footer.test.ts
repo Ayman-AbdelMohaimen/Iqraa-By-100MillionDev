@@ -46,12 +46,14 @@ describe('page footer on mobile', () => {
     const root = await compile('footer.scss');
 
     for (const part of ['__inner', '__bottom']) {
-      const [rule] = rulesFor(
+      const rules = rulesFor(
         root,
         `.store-footer:not(.store-footer--sheet) > .store-footer${part}`
       );
-      expect(rule?.parent?.type).toBe('atrule');
-      expect(decl(rule, 'display')).toBe('none');
+      const mobileHidden = rules.find(
+        (rule) => rule.parent?.type === 'atrule' && decl(rule, 'display') === 'none'
+      );
+      expect(mobileHidden).toBeDefined();
     }
 
     for (const rule of rulesFor(root, '.store-footer:not(.store-footer--sheet)')) {
