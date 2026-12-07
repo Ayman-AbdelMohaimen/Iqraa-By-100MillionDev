@@ -1,5 +1,6 @@
 import { memo, useState, type FormEvent } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 
 interface SectorDevice {
   name: string;
@@ -68,6 +69,7 @@ const SECTOR_DEVICES: Record<string, SectorDevice[]> = {
 };
 
 export const BusinessPage = memo(function BusinessPage() {
+  const { store } = useTwilight();
   const [activeTab, setActiveTab] = useState<'schools' | 'universities' | 'centers' | 'companies'>('schools');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -86,9 +88,23 @@ export const BusinessPage = memo(function BusinessPage() {
     setSubmitted(true);
   };
 
-  const whatsappMessage = encodeURIComponent(
-    `مرحباً منصة اقرأ، أود الاستفسار عن حلول المؤسسات وعروض الأسعار للكميات.\nالجهة: ${formData.orgName || 'مؤسسة'}\nمسؤول التواصل: ${formData.contactName || '-'}`
-  );
+  const rawWhatsapp = store?.contacts?.whatsapp?.replace(/[^\d]/g, '') || '966506558151';
+  const whatsappNumber = rawWhatsapp.startsWith('05')
+    ? `966${rawWhatsapp.slice(1)}`
+    : rawWhatsapp;
+
+  const whatsappLines = [
+    'مرحباً منصة اقرأ، أود الاستفسار عن حلول المؤسسات وعروض الأسعار للكميات.',
+    `الجهة: ${formData.orgName || 'مؤسسة'} (${formData.orgType})`,
+    `مسؤول التواصل: ${formData.contactName || '-'}`,
+    formData.phone ? `الجوال: ${formData.phone}` : '',
+    formData.email ? `البريد: ${formData.email}` : '',
+    formData.quantity ? `الكمية: ${formData.quantity}` : '',
+    formData.products ? `الأجهزة المطلوبة: ${formData.products}` : '',
+    formData.notes ? `ملاحظات: ${formData.notes}` : '',
+  ].filter(Boolean);
+  const whatsappMessage = encodeURIComponent(whatsappLines.join('\n'));
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
   return (
     <div className="iqraa-business-page">
@@ -106,7 +122,7 @@ export const BusinessPage = memo(function BusinessPage() {
                 اطلب عرض سعر
               </a>
               <a
-                href={`https://wa.me/966506558151?text=${whatsappMessage}`}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline-b2b"
@@ -117,7 +133,7 @@ export const BusinessPage = memo(function BusinessPage() {
           </div>
           <div className="business-hero__media">
             <img
-              src="https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp"
+              src="/banners/hero-02.jpg"
               alt="حلول المؤسسات منصة اقرأ"
               className="business-hero__img"
               loading="eager"
@@ -447,15 +463,25 @@ export const BusinessPage = memo(function BusinessPage() {
           {submitted ? (
             <div className="b2b-success-box">
               <span className="b2b-success-icon">&#10003;</span>
-              <h3>تم إرسال طلبكم بنجاح!</h3>
-              <p>شكراً لاهتمامكم. سيتواصل معكم ممثل مبيعات المؤسسات في منصة اقرأ خلال ساعات العمل الرسمية عبر رقم الجوال المسجل.</p>
-              <button
-                type="button"
-                className="btn-primary-b2b mt-4"
-                onClick={() => setSubmitted(false)}
-              >
-                إرسال طلب آخر
-              </button>
+              <h3>تم تجهيز طلبكم بنجاح!</h3>
+              <p>شكراً لاهتمامكم. يمكنكم إرسال تفاصيل الطلب مباشرة لفريق مبيعات المؤسسات عبر واتساب للمتابعة الفورية.</p>
+              <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp-b2b"
+                >
+                  إرسال التفاصيل عبر واتساب
+                </a>
+                <button
+                  type="button"
+                  className="btn-primary-b2b"
+                  onClick={() => setSubmitted(false)}
+                >
+                  إرسال طلب آخر
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="b2b-form">
@@ -566,7 +592,7 @@ export const BusinessPage = memo(function BusinessPage() {
                   إرسال الطلب
                 </button>
                 <a
-                  href={`https://wa.me/966506558151?text=${whatsappMessage}`}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-whatsapp-b2b"

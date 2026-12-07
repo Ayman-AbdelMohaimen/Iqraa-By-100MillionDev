@@ -412,9 +412,9 @@ export const IQRA_MEGA_PANELS: Record<string, MegaPanel> = {
 };
 
 /**
- * Six root links: the four approved sections, then the two site pages the
- * merchant asked to keep. The first four carry children for the mobile drawer
- * and a matching entry in `IQRA_MEGA_PANELS` for the desktop mega menu.
+ * Four root links: the four approved sections matching the design.
+ * Each carries children for the mobile drawer and a matching entry
+ * in `IQRA_MEGA_PANELS` for the desktop mega menu.
  */
 export const IQRA_MENU: MenuItem[] = [
   {
@@ -456,15 +456,5 @@ export const IQRA_MENU: MenuItem[] = [
       { id: 'discounts', title: 'التخفيضات', url: url.discounts },
       { id: 'open-box', title: 'منتجات مفتوحة الصندوق', url: url.openBox },
     ],
-  },
-  {
-    id: 'business',
-    title: 'حلول المؤسسات B2B',
-    url: url.business,
-  },
-  {
-    id: 'blog',
-    title: 'مدونة النصائح و التعليمات',
-    url: url.blog,
   },
 ];

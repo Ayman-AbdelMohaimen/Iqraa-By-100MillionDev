@@ -46,7 +46,7 @@ beforeEach(() => {
 });
 
 describe('HeaderMainMenu — final Iqraa IA', () => {
-  it('renders the approved 4 sections plus B2B and the blog, in order', () => {
+  it('renders the approved 4 sections in order', () => {
     const { container } = render(<HeaderMainMenu />);
     expect(rootTitles(container)).toEqual(IQRA_MENU.map((item) => item.title));
   });

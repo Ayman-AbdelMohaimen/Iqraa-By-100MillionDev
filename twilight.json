@@ -1,11 +1,11 @@
 {
   "type": "react",
   "name": {
-    "ar": "Iqraa By 100MillionDev",
-    "en": "Iqraa By 100MillionDev"
+    "ar": "اقرأ",
+    "en": "Iqraa"
   },
   "repository": "https://github.com/Ayman-AbdelMohaimen/Iqraa-By-100MillionDev",
-  "author_email": "support@salla.sa",
+  "author_email": "support@100milliondev.com",
   "features": [
     "mega-menu",
     "fonts",
@@ -2318,7 +2318,7 @@
       },
       "icon": "sicon-gift",
       "path": "home.bundles",
-      "is_default": false,
+      "is_default": true,
       "fields": [
         {
           "type": "string",
@@ -2341,9 +2341,301 @@
           "format": "text"
         }
       ]
+    },
+    {
+      "key": "9f2b6c41-84aa-4d1e-b7c3-0e5a92d84b17",
+      "title": {
+        "en": "Iqraa Device Showcase",
+        "ar": "معرض أجهزة اقرأ"
+      },
+      "icon": "sicon-tablet",
+      "path": "home.device-showcase",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان الرئيسي",
+          "multilanguage": true,
+          "id": "title",
+          "value": "أجهزة اقرأ",
+          "required": false,
+          "format": "text",
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "multilanguage": true,
+          "id": "description",
+          "value": "أجهزة BOOX الأصلية — اختر مقاس الشاشة المناسب لك.",
+          "required": false,
+          "format": "text",
+          "maxLength": 200
+        },
+        {
+          "type": "string",
+          "icon": "sicon-link",
+          "label": "رابط عرض الكل",
+          "id": "display_all_url",
+          "value": "/latest-products",
+          "required": false,
+          "format": "text"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-mouse",
+          "label": "نص زر الشراء",
+          "multilanguage": true,
+          "id": "cta_label",
+          "value": "تسوّق الآن",
+          "required": false,
+          "format": "text",
+          "maxLength": 40
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "الأجهزة",
+          "id": "devices",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 10,
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "اسم الجهاز",
+              "multilanguage": true,
+              "id": "name",
+              "required": true,
+              "format": "text"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "المواصفة المختصرة",
+              "multilanguage": true,
+              "id": "spec",
+              "required": false,
+              "format": "text"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة الجهاز",
+              "id": "image",
+              "required": true,
+              "format": "image"
+            },
+            {
+              "type": "number",
+              "icon": "sicon-dollar-coin-stack",
+              "label": "السعر",
+              "id": "price",
+              "required": false,
+              "format": "number"
+            },
+            {
+              "type": "number",
+              "icon": "sicon-star2",
+              "label": "التقييم",
+              "id": "rating",
+              "required": false,
+              "format": "number"
+            },
+            {
+              "type": "number",
+              "icon": "sicon-chat-bubbles",
+              "label": "عدد المراجعات",
+              "id": "reviews",
+              "required": false,
+              "format": "integer"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-tag",
+              "label": "الشارة",
+              "multilanguage": true,
+              "id": "badge",
+              "required": false,
+              "format": "text"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-link",
+              "label": "رابط الجهاز",
+              "id": "url",
+              "required": false,
+              "format": "url"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "b73d5e08-1c96-4f2a-8d47-6a0e9b1c53fa",
+      "title": {
+        "en": "Business Solutions",
+        "ar": "حلول الأعمال"
+      },
+      "icon": "sicon-briefcase",
+      "path": "home.business-solutions",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "الشارة العلوية",
+          "id": "eyebrow",
+          "value": "Business Solutions",
+          "required": false,
+          "format": "text"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان الرئيسي",
+          "multilanguage": true,
+          "id": "title",
+          "value": "حلول الأعمال من اقرأ",
+          "required": true,
+          "format": "text"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "multilanguage": true,
+          "id": "description",
+          "value": "أجهزة BOOX وحلول القراءة الرقمية للمؤسسات والمكتبات والجامعات — بضمان الوكيل وفاتورة ضريبية وتوصيل لكل مناطق المملكة.",
+          "required": false,
+          "format": "textarea"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "label": "صورة القسم",
+          "id": "image",
+          "required": false,
+          "format": "image"
+        },
+        {
+          "type": "collection",
+          "icon": "sicon-list",
+          "label": "المزايا",
+          "id": "features",
+          "format": "collection",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 6,
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-icons",
+              "label": "الأيقونة",
+              "id": "icon",
+              "required": false,
+              "format": "icon"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "العنوان",
+              "multilanguage": true,
+              "id": "title",
+              "required": true,
+              "format": "text"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الوصف",
+              "multilanguage": true,
+              "id": "text",
+              "required": false,
+              "format": "text"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان شريط التواصل",
+          "multilanguage": true,
+          "id": "cta_title",
+          "value": "هل تبحث عن حل لمؤسستك؟",
+          "required": false,
+          "format": "text"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "ملاحظة شريط التواصل",
+          "multilanguage": true,
+          "id": "cta_note",
+          "required": false,
+          "format": "text"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-mouse",
+          "label": "نص الزر",
+          "multilanguage": true,
+          "id": "cta_label",
+          "value": "تواصل مع فريق الأعمال",
+          "required": false,
+          "format": "text"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-link",
+          "label": "رابط الزر",
+          "id": "cta_url",
+          "value": "/business",
+          "required": false,
+          "format": "url"
+        }
+      ]
+    },
+    {
+      "key": "d21a9e34-6b7c-4d2e-9a10-3f8b5c7d1e42",
+      "title": {
+        "en": "Newsletter Banner",
+        "ar": "النشرة البريدية"
+      },
+      "icon": "sicon-mail",
+      "path": "home.newsletter",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان الرئيسي",
+          "multilanguage": true,
+          "id": "title",
+          "value": "كن أول من يعرف بالعروض الجديدة",
+          "required": false,
+          "format": "text",
+          "maxLength": 120
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "multilanguage": true,
+          "id": "description",
+          "value": "اشترك في نشرتنا البريدية لتصلك أحدث الأجهزة والعروض والمقالات.",
+          "required": false,
+          "format": "text",
+          "maxLength": 240
+        }
+      ]
     }
   ],
-  "support_url": "https://salla.com/",
+  "support_url": "https://100milliondev.com",
   "description": {
     "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
     "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"

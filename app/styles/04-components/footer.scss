@@ -45,15 +45,18 @@
     }
 
     .store-footer__menu--stacked .s-menu-footer-item,
-    .store-footer__menu--inline .s-menu-footer-item {
+    .store-footer__menu--inline .s-menu-footer-item,
+    .store-footer__platform-link {
       color: rgba(255, 255, 255, 0.82);
     }
 
-    .store-footer__menu--inline .s-menu-footer-item {
+    .store-footer__menu--inline .s-menu-footer-item,
+    .store-footer__platform-links--inline .store-footer__platform-link {
       border-color: rgba(255, 255, 255, 0.16);
     }
 
-    .s-menu-footer-item:hover {
+    .s-menu-footer-item:hover,
+    .store-footer__platform-link:hover {
       color: #ffffff;
     }
 
@@ -113,6 +116,34 @@
 
   .s-payments-list-item {
     @apply w-16;
+  }
+
+  &__platform-list {
+    @apply m-0 list-none p-0;
+
+    li {
+      margin-bottom: 0.625rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__platform-link {
+    @apply inline-block text-[15px] leading-snug text-gray-600 transition-colors;
+  }
+
+  &__platform-links--inline {
+    @apply flex flex-wrap items-center justify-center gap-y-2;
+
+    .store-footer__platform-link {
+      @apply border-e border-gray-300 px-3 text-[15px] leading-none;
+
+      &:last-child {
+        @apply border-e-0;
+      }
+    }
   }
 
   /* Official Iqraa wordmark. Sized here (not by the img width/height attrs)

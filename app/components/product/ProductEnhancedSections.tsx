@@ -24,6 +24,20 @@ function lazyIframes(html: string): string {
   );
 }
 
+const ACCESSORY_PATTERN =
+  /(حافظة|حافظات|غلاف|أغطية|غطاء|قلم|أقلام|رؤوس|نيب|واقي|حماية|لوحة مفاتيح|كيبورد|تحكم|ريموت|شاحن|كابل|كيبل|حامل|ملحق|إكسسوار|اكسسوار|\bcase\b|\bcases\b|\bcover\b|\bcovers\b|\bsleeve\b|\bstylus\b|\bpen\b|\bnib\b|\bnibs\b|\btips\b|\bprotector\b|\bkeyboard\b|\bremote\b|\bcontroller\b|\bcable\b|\bcharger\b|\bstand\b|\baccessor)/i;
+
+function isAccessoryProduct(product: Product): boolean {
+  const haystack = [
+    product.category?.name,
+    product.name,
+    ...(product.tags?.map((tag) => tag.name) ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return ACCESSORY_PATTERN.test(haystack);
+}
+
 export const ProductEnhancedSections = memo(function ProductEnhancedSections({
   product,
   reviewCount = 0,
@@ -88,36 +102,81 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
     setPlayingVideos((current) => new Set(current).add(index));
   };
 
-  const audienceList = [
-    t('pages.product.audience.students', 'الطلاب والباحثون والمحاضرون'),
-    t('pages.product.audience.professionals', 'المهنيون والمدراء الذين يدونون الملاحظات اليومية'),
-    t('pages.product.audience.readers', 'محبو القراءة والمحتوى الرقمي الطويل'),
-    t('pages.product.audience.focused', 'من يبحث عن جهاز متكامل للقراءة والكتابة والإنتاجية'),
-  ];
+  const isAccessory = useMemo(() => isAccessoryProduct(product), [product]);
 
-  const faqItems = [
-    {
-      q: t('pages.product.faq.q1', 'هل الجهاز مناسب للقراءة لفترات طويلة؟'),
-      a: t(
-        'pages.product.faq.a1',
-        'نعم، شاشة الحبر الإلكتروني مصممة لتقليل إجهاد العين وتوفير تجربة قراءة مريحة لفترات طويلة.'
-      ),
-    },
-    {
-      q: t('pages.product.faq.q2', 'هل يدعم اللغة العربية؟'),
-      a: t(
-        'pages.product.faq.a2',
-        'أجهزة BOOX تدعم اللغة العربية في القراءة والكتابة وتصفح التطبيقات، وقد تختلف التفاصيل حسب الموديل.'
-      ),
-    },
-    {
-      q: t('pages.product.faq.q3', 'هل يوجد ضمان ودعم فني؟'),
-      a: t(
-        'pages.product.faq.a3',
-        'نعم، نوفر ضماناً رسمياً ودعماً فنياً عربياً قبل وبعد الشراء من خلال منصة اقرأ.'
-      ),
-    },
-  ];
+  const audienceList = isAccessory
+    ? [
+        t(
+          'pages.product.accessory_audience.compatibility',
+          'ملاك أجهزة القراءة والكتابة الإلكترونية الباحثون عن ملحقات متوافقة'
+        ),
+        t(
+          'pages.product.accessory_audience.protection',
+          'من يبحث عن حماية إضافية وتجربة استخدام أكثر سلاسة'
+        ),
+        t(
+          'pages.product.accessory_audience.commuters',
+          'الطلاب والمهنيون كثيرو التنقل والاستخدام اليومي'
+        ),
+        t(
+          'pages.product.accessory_audience.quality',
+          'من يفضّل الملحقات الأصلية والموثوقة لإطالة عمر الجهاز'
+        ),
+      ]
+    : [
+        t('pages.product.audience.students', 'الطلاب والباحثون والمحاضرون'),
+        t('pages.product.audience.professionals', 'المهنيون والمدراء الذين يدونون الملاحظات اليومية'),
+        t('pages.product.audience.readers', 'محبو القراءة والمحتوى الرقمي الطويل'),
+        t('pages.product.audience.focused', 'من يبحث عن جهاز متكامل للقراءة والكتابة والإنتاجية'),
+      ];
+
+  const faqItems = isAccessory
+    ? [
+        {
+          q: t('pages.product.accessory_faq.q1', 'هل هذا الملحق أصلي وعالي الجودة؟'),
+          a: t(
+            'pages.product.accessory_faq.a1',
+            'نعم، جميع الملحقات في منصة اقرأ مختارة بعناية وبجودة تصنيع عالية ومضمونة.'
+          ),
+        },
+        {
+          q: t('pages.product.accessory_faq.q2', 'كيف أتأكد من توافق الملحق مع جهازي؟'),
+          a: t(
+            'pages.product.accessory_faq.a2',
+            'يمكنك مراجعة الموديلات المتوافقة في عنوان أو وصف المنتج وتبويب المواصفات، أو التواصل مع دعم اقرأ للمساعدة قبل الشراء.'
+          ),
+        },
+        {
+          q: t('pages.product.faq.q3', 'هل يوجد ضمان ودعم فني؟'),
+          a: t(
+            'pages.product.faq.a3',
+            'نعم، نوفر ضماناً رسمياً ودعماً فنياً عربياً قبل وبعد الشراء من خلال منصة اقرأ.'
+          ),
+        },
+      ]
+    : [
+        {
+          q: t('pages.product.faq.q1', 'هل الجهاز مناسب للقراءة لفترات طويلة؟'),
+          a: t(
+            'pages.product.faq.a1',
+            'نعم، شاشة الحبر الإلكتروني مصممة لتقليل إجهاد العين وتوفير تجربة قراءة مريحة لفترات طويلة.'
+          ),
+        },
+        {
+          q: t('pages.product.faq.q2', 'هل يدعم اللغة العربية؟'),
+          a: t(
+            'pages.product.faq.a2',
+            'نعم، تدعم القراءة والكتابة وتصفح التطبيقات باللغة العربية بدقة عالية وبشكل كامل.'
+          ),
+        },
+        {
+          q: t('pages.product.faq.q3', 'هل يوجد ضمان ودعم فني؟'),
+          a: t(
+            'pages.product.faq.a3',
+            'نعم، نوفر ضماناً رسمياً ودعماً فنياً عربياً قبل وبعد الشراء من خلال منصة اقرأ.'
+          ),
+        },
+      ];
 
   return (
     <div className="iqraa-pdp-sections mt-12 w-full">
@@ -235,17 +294,32 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
               <div className="pdp-overview__card pdp-overview__card--media">
                 <div className="pdp-overview__card-copy">
                   <h3 className="pdp-section-title">
-                    {t('pages.product.overview_card_title', 'قراءة، كتابة، وإنتاجية في جهاز واحد')}
+                    {isAccessory
+                      ? t(
+                          'pages.product.accessory_overview_card_title',
+                          'جودة عالية وتوافق موثوق'
+                        )
+                      : t('pages.product.overview_card_title', 'قراءة، كتابة، وإنتاجية في جهاز واحد')}
                   </h3>
                   <p>
-                    {t(
-                      'pages.product.overview_card_desc',
-                      'شاشة مريحة للعين مع تجربة تركيز عالية، ودعم لتدوين الملاحظات وإدارة المهام اليومية.'
-                    )}
+                    {isAccessory
+                      ? t(
+                          'pages.product.accessory_overview_card_desc',
+                          'مصمم ليمنحك حماية أفضل وتجربة استخدام أكثر راحة وسلاسة مع أجهزتك المتوافقة.'
+                        )
+                      : t(
+                          'pages.product.overview_card_desc',
+                          'شاشة مريحة للعين مع تجربة تركيز عالية، ودعم لتدوين الملاحظات وإدارة المهام اليومية.'
+                        )}
                   </p>
                 </div>
                 <img
-                  src="https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp"
+                  src={
+                    product.images?.[1]?.url ||
+                    product.image?.url ||
+                    product.images?.[0]?.url ||
+                    'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp'
+                  }
                   alt={product.name}
                   className="pdp-overview__image"
                   loading="lazy"

@@ -43,6 +43,44 @@ export interface MainLinksProps {
   };
 }
 
+function NeedIcon({ title, index }: { title?: string; index: number }) {
+  const t = title || '';
+  if (t.includes('قراءة') || index % 4 === 0) {
+    return (
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+      </svg>
+    );
+  }
+  if (t.includes('دراس') || t.includes('بحث') || index % 4 === 1) {
+    return (
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M21.42 10.922a1 1 0 0 0-.019-.838L12.83 3.18a2 2 0 0 0-1.66 0L2.6 10.084a1 1 0 0 0 0 1.832l8.57 6.904a2 2 0 0 0 1.66 0l8.57-6.904a1 1 0 0 0 .02-.994z" />
+        <path d="M6 13.5v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5" />
+      </svg>
+    );
+  }
+  if (t.includes('عمل') || t.includes('إنتاج') || index % 4 === 2) {
+    return (
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" />
+        <path d="M8 13v-2" />
+        <path d="M12 13V9" />
+        <path d="M16 13v-4" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="6" y="7" width="12" height="14" rx="2" />
+      <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+      <path d="M9 13h6" />
+      <path d="m14 10 2 2" />
+    </svg>
+  );
+}
+
 /** Four pastel tile surfaces, cycled for stores with more than four links. */
 const TILE_TONES = ['lavender', 'peach', 'mint', 'violet'] as const;
 
@@ -116,7 +154,9 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
                   />
                 ) : itemIcon ? (
                   <i className={itemIcon} aria-hidden="true" />
-                ) : null}
+                ) : (
+                  <NeedIcon title={itemTitle} index={index} />
+                )}
               </span>
 
               <span className="iqraa-need__title">{itemTitle}</span>

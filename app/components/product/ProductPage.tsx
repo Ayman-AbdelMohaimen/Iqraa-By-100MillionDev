@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo } from 'react';
 import { SallaQuickOrder } from '@salla.sa/twilight-components-react/quick-order';
-import { SallaOffer } from '@salla.sa/twilight-components-react/offer';
+import { SallaBoughtTogether } from '@salla.sa/twilight-components-react/bought-together';
 import { SallaComments } from '@salla.sa/twilight-components-react/comments';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
@@ -16,6 +16,7 @@ import { ProductEnhancedSections } from './ProductEnhancedSections';
 import { AddToCartForm } from './AddToCartForm';
 import { BlockHookSlot } from '../common';
 import { ProductsSlider } from '../home';
+import { url } from '../../lib/brandMenu';
 import { useState } from 'react';
 
 /**
@@ -145,10 +146,22 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
             <HookSlot name="product:single.form.end" />
 
             <div className="pdp-post-form-ctas">
-              <Link to="/business" className="btn btn--outline pdp-post-form-cta">
+              <Link to="/#shop-by-need" className="btn btn--primary pdp-post-form-cta pdp-post-form-cta--help">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m15 4 5 5" />
+                  <path d="M4 20 18.5 5.5" />
+                  <path d="M6 4v4M4 6h4M18 16v4M16 18h4" />
+                </svg>
                 {t('pages.product.help_choose', 'ساعدني على اختيار الجهاز')}
               </Link>
-              <Link to="/devices" className="btn btn--outline pdp-post-form-cta">
+              <Link to={url.compare} className="btn btn--outline pdp-post-form-cta pdp-post-form-cta--compare">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="M7 21h10" />
+                  <path d="M12 3v18" />
+                  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                </svg>
                 {t('pages.product.compare_devices', 'المقارنة بين الأجهزة')}
               </Link>
             </div>
@@ -163,7 +176,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
           <ProductGallery product={product} />
         </div>
 
-        <SallaOffer />
+        <SallaBoughtTogether />
         <ProductEnhancedSections
           product={product}
           reviewCount={product.rating?.count}
@@ -205,22 +218,45 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
       <section className="pdp-bottom-cta">
         <div className="container">
           <div className="pdp-bottom-cta__card">
-            <div>
+            <div className="pdp-bottom-cta__visual">
+              <img
+                src="https://cdn.files.salla.network/other/1935517889/720a8394-d7f2-4fc4-a396-5aeb3690b256-original.webp"
+                alt=""
+                width="280"
+                height="180"
+                loading="lazy"
+                decoding="async"
+                className="pdp-bottom-cta__image"
+              />
+            </div>
+            <div className="pdp-bottom-cta__info">
               <h2 className="pdp-bottom-cta__title">
-                {t('pages.product.bottom_cta_title', 'لم تتأكد بعد من اختيارك؟')}
+                {t('pages.product.bottom_cta_title', 'هل ما زلت متردداً؟')}
               </h2>
               <p className="pdp-bottom-cta__desc">
                 {t(
                   'pages.product.bottom_cta_desc',
-                  'تواصل معنا وسنساعدك في اختيار الجهاز الأنسب لاحتياجك.'
+                  'استخدم أدواتنا الذكية لاتخاذ القرار الأنسب لاحتياجك.'
                 )}
               </p>
             </div>
             <div className="pdp-bottom-cta__actions">
-              <Link to="/business" className="btn btn--primary pdp-bottom-cta__btn">
-                {t('pages.product.bottom_cta_help', 'ساعدني في الاختيار')}
+              <Link to="/#shop-by-need" className="btn btn--primary pdp-bottom-cta__btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m15 4 5 5" />
+                  <path d="M4 20 18.5 5.5" />
+                  <path d="M6 4v4M4 6h4M18 16v4M16 18h4" />
+                </svg>
+                {t('pages.product.bottom_cta_help', 'ساعدني على اختيار الجهاز')}
               </Link>
-              <Link to="/devices" className="btn btn--outline pdp-bottom-cta__btn">
+              <Link to={url.compare} className="btn btn--outline pdp-bottom-cta__btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="M7 21h10" />
+                  <path d="M12 3v18" />
+                  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                </svg>
                 {t('pages.product.bottom_cta_compare', 'المقارنة بين الأجهزة')}
               </Link>
             </div>

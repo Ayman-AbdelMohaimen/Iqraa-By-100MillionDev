@@ -239,6 +239,7 @@ function HeroWord({ icon, children }: { icon: ReactNode; children: ReactNode }) 
 }
 
 function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean }) {
+  const hasSlideImage = Boolean(slide.image?.trim());
   return (
     <div className="iqraa-hero-container container h-full relative z-10">
       {/* Copy — the inline start side in Arabic (right). */}
@@ -279,16 +280,18 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
         </div>
       </div>
 
-      {/* Device + the white vertical-words card (far end in Arabic). */}
+      {/* Device (fallback when slide has no banner image) + the white vertical-words card. */}
       <div className="iqraa-hero-visual">
-        <div className="iqraa-hero-device-wrapper">
-          <img
-            src="https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp"
-            alt="جهاز BOOX للقراءة والكتابة"
-            className="iqraa-hero-device-img"
-            loading="eager"
-          />
-        </div>
+        {!hasSlideImage && (
+          <div className="iqraa-hero-device-wrapper">
+            <img
+              src="https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp"
+              alt="جهاز BOOX للقراءة والكتابة"
+              className="iqraa-hero-device-img"
+              loading="eager"
+            />
+          </div>
+        )}
         <div className="iqraa-hero-vertical-words">
           <HeroWord
             icon={
@@ -398,15 +401,13 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
               <div
                 className={`${slide.without_overlay ? '' : 'overlay-bg'} bg-cover bg-center absolute inset-0`}
               >
-                {slide.image && (
-                  <img
-                    {...slideImage(slide.image)}
-                    alt=""
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover object-center"
-                  />
-                )}
+                <img
+                  {...slideImage(slide.image?.trim() || '/banners/hero-01.jpg')}
+                  alt=""
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
                 {motionAllowed && <SlideVideo url={slide.video} poster={slide.image} />}
               </div>
               <SlideText slide={slide} />

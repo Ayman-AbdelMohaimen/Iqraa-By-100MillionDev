@@ -24,6 +24,7 @@ import {
   ProductsSlider,
   SliderProductsWithHeader,
   EnhancedSquareBanners,
+  Newsletter,
   StoreFeatures,
 } from './components/home';
 import { Blog } from './components/home/Blog';
@@ -89,6 +90,7 @@ registerHomeComponents({
   // Iqraa: compact single-line store features (4 desktop, 2 mobile).
   'store-features': StoreFeatures,
   blog: Blog,
+  newsletter: Newsletter,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles

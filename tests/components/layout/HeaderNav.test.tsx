@@ -54,7 +54,7 @@ describe('HeaderNav — final Iqraa IA', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('uses the approved tree, not a store menu: six roots, four with children', () => {
+  it('uses the approved tree, not a store menu: four roots with children', () => {
     const { container } = render(<HeaderNav open onClose={() => {}} />);
     expect(container.querySelectorAll('.site-nav-drawer__panel')).toHaveLength(1);
     const items = roots(container);

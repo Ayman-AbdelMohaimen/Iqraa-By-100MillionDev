@@ -23,7 +23,11 @@ vi.mock('@salla.sa/twilight-theme-engine/hooks', () => ({
   useIsClient: () => true,
 }));
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
-  Link: ({ children }: { children?: unknown }) => <a>{children as never}</a>,
+  Link: ({ to, children, className }: { to?: string; children?: unknown; className?: string }) => (
+    <a href={to} className={className}>
+      {children as never}
+    </a>
+  ),
   Image: () => <img alt="" />,
 }));
 vi.mock('@salla.sa/twilight-theme-engine/modal', () => ({
@@ -122,5 +126,20 @@ describe('Footer', () => {
     state.theme = { settings: { footer_layout: 'centered' } };
     renderFooter();
     expect(screen.getByTestId('contacts-row')).toBeTruthy();
+  });
+
+  it('always includes platform links to business and blog and uses Iqraa Platform copyright', async () => {
+    state.footerMenu = [];
+    const { container } = renderFooter();
+    await waitFor(() => expect(screen.queryByText('Important links')).toBeNull());
+    expect(container.querySelector('a[href="/business"]')).toBeTruthy();
+    expect(container.querySelector('a[href="/blog"]')).toBeTruthy();
+    expect(container.textContent).toContain('منصة اقرأ');
+    expect(container.textContent).not.toContain('شركة اقـرأ');
+  });
+
+  it('omits platform links inside the mobile account sheet', () => {
+    const { container } = renderFooter(true);
+    expect(container.querySelector('.store-footer__platform-links')).toBeNull();
   });
 });

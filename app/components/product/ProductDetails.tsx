@@ -10,6 +10,7 @@ import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { SallaRatingStars } from '@salla.sa/twilight-components-react/rating-stars';
 import { SallaSocialShare } from '@salla.sa/twilight-components-react/social-share';
 import { SallaInstallment } from '@salla.sa/twilight-components-react/installment';
+import { SallaPayments } from '@salla.sa/twilight-components-react/payments';
 import { ProductMetadata } from './ProductMetadata';
 import { WishlistHeartButton } from './WishlistHeartButton';
 
@@ -168,6 +169,13 @@ export function ProductDetails({
             : product.base_currency_price
         )}
       />
+
+      <div className="pdp-payment-methods">
+        <span className="pdp-payment-methods__label">
+          {t('pages.product.payment_methods', 'وسائل الدفع المتاحة')}
+        </span>
+        <SallaPayments />
+      </div>
 
       <HookSlot name={HookName.PRODUCT_DESCRIPTION} context={productHookContext} />
     </>

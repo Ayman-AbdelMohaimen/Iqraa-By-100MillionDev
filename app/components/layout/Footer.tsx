@@ -179,6 +179,63 @@ function FooterLinksMenu({
   );
 }
 
+/**
+ * Core platform navigation links always kept visible in the main footer so
+ * `/business` and `/blog` remain reachable even if the store's Salla footer menu
+ * is empty or omits them.
+ */
+function FooterPlatformLinks({
+  inSheet,
+  dark,
+  centered = false,
+}: {
+  inSheet: boolean;
+  dark: boolean;
+  centered?: boolean;
+}) {
+  const { t } = useTranslation();
+  if (inSheet) return null;
+
+  const links = [
+    { to: '/latest-products', label: t('blocks.footer.link_devices', 'أحدث الأجهزة') },
+    { to: '/offers', label: t('blocks.footer.link_offers', 'الباقات والعروض') },
+    { to: '/business', label: t('blocks.footer.link_business', 'حلول المؤسسات') },
+    { to: '/blog', label: t('blocks.footer.link_blog', 'المدونة') },
+  ];
+
+  if (centered) {
+    return (
+      <nav
+        aria-label={t('blocks.footer.explore_iqraa', 'منصة اقرأ')}
+        className="store-footer__platform-links store-footer__platform-links--inline"
+      >
+        {links.map((item) => (
+          <Link key={item.to} to={item.to} className="store-footer__platform-link">
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    );
+  }
+
+  return (
+    <div className="store-footer__platform-links">
+      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
+        {t('blocks.footer.explore_iqraa', 'منصة اقرأ')}
+      </h3>
+      <ul className="store-footer__platform-list">
+        {links.map((item) => (
+          <li key={item.to}>
+            <Link to={item.to} className="store-footer__platform-link">
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** App-store / Google-Play buttons. Nothing shows -- not even the wrapping
  *  div -- when the store has neither link set. */
 function FooterApps({ className }: { className: string }) {
@@ -287,6 +344,8 @@ function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boo
         dark={isDark}
       />
 
+      <FooterPlatformLinks inSheet={inSheet} dark={isDark} centered />
+
       <FooterTrust dark={isDark} centered />
 
       <FooterApps className="flex flex-col items-center gap-3" />
@@ -315,6 +374,8 @@ function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: bool
         heading={t('blocks.footer.important_links', 'Important links')}
         dark={isDark}
       />
+
+      <FooterPlatformLinks inSheet={inSheet} dark={isDark} />
 
       <FooterContactsColumn inSheet={inSheet} dark={isDark} />
 
@@ -388,7 +449,19 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
 
       <div className="store-footer__bottom container md:flex items-center justify-between gap-4 py-4 lg:py-7 text-center">
         <span className={`text-sm copyright-text ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
-          <span>جميع الحقوق محفوظة لشركة اقـرأ {year} تم التطوير و التصميم بواسطة <a href="https://100milliondev.com" target="_blank" rel="noopener noreferrer" className="font-semibold transition-opacity hover:opacity-80 hover:text-primary">100MillionDev.com</a></span>
+          <span>
+            {t('blocks.footer.copyright', 'جميع الحقوق محفوظة لمنصة اقرأ {{year}} — تم التطوير والتصميم بواسطة', {
+              year,
+            })}{' '}
+            <a
+              href="https://100milliondev.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold transition-opacity hover:opacity-80 hover:text-primary"
+            >
+              100MillionDev.com
+            </a>
+          </span>
         </span>
 
         <SallaPayments />

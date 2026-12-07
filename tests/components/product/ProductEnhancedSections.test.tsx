@@ -97,4 +97,26 @@ describe('ProductEnhancedSections tabs', () => {
     );
     expect(screen.getByRole('tabpanel').id).toBe('pdp-panel-reviews');
   });
+
+  it('uses accessory-neutral copy and avoids device screen claims for covers and pens', () => {
+    const accessory = {
+      id: 2,
+      name: 'غلاف حماية Note Air 6',
+      category: { id: 10, name: 'الحافظات والأغطية' },
+      has_metadata: false,
+      description: '<p>غلاف مغناطيسي لحماية الجهاز</p>',
+    } as unknown as Product;
+
+    render(<ProductEnhancedSections product={accessory} />);
+    expect(screen.getByText('جودة عالية وتوافق موثوق')).toBeTruthy();
+    expect(screen.queryByText('قراءة، كتابة، وإنتاجية في جهاز واحد')).toBeNull();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'المواصفات' }));
+    expect(screen.getByText('سيتم إضافة المواصفات التفصيلية لهذا المنتج قريباً.')).toBeTruthy();
+    expect(screen.queryByTestId('product-metadata')).toBeNull();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'الأسئلة الشائعة' }));
+    expect(screen.getByText('كيف أتأكد من توافق الملحق مع جهازي؟')).toBeTruthy();
+    expect(screen.queryByText('هل الجهاز مناسب للقراءة لفترات طويلة؟')).toBeNull();
+  });
 });

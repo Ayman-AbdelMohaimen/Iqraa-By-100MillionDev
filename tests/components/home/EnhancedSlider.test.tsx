@@ -184,6 +184,22 @@ describe('EnhancedSlider', () => {
     expect(overlay?.querySelector('img')?.getAttribute('src')).toBe('slide1.jpg');
   });
 
+  it('hides the fallback device image when a slide provides a banner image, and shows it otherwise', () => {
+    const { container: withImage } = render(
+      <EnhancedSlider data={{ slider_banner: [{ ...mockSlides[0], image: '/banners/hero-02.jpg' }] }} />
+    );
+    expect(withImage.querySelector('.iqraa-hero-device-wrapper')).toBeNull();
+    expect(withImage.querySelector('.iqraa-hero-vertical-words')).toBeTruthy();
+
+    const { container: withoutImage } = render(
+      <EnhancedSlider data={{ slider_banner: [{ title: 'No image slide' }] }} />
+    );
+    expect(withoutImage.querySelector('.iqraa-hero-device-wrapper img')).toBeTruthy();
+    expect(withoutImage.querySelector('salla-slider .overlay-bg img')?.getAttribute('src')).toBe(
+      '/banners/hero-01.jpg'
+    );
+  });
+
   it('serves CDN slide images resized, with the same srcset on the poster and slide 1', () => {
     const image = 'https://cdn.files.salla.network/other/1/hero-original.jpg';
     const { container } = render(

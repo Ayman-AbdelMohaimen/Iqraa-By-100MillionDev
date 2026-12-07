@@ -10,6 +10,7 @@ import {
   ProductCardSkeleton,
   Image,
   RenderWhenVisible,
+  Link,
 } from '@salla.sa/twilight-theme-engine/common';
 import { SallaFilters } from '@salla.sa/twilight-components-react/filters';
 import {
@@ -28,6 +29,7 @@ import { BlockHookSlot, BottomSheet } from '../common';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useProductCardLayout } from '../../hooks/useProductCardLayout';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
+import { url } from '../../lib/brandMenu';
 import { dispatchProductsFetched } from '../../lib/productsFetched';
 import {
   ChevronDownIcon,
@@ -153,6 +155,10 @@ function CategoryHero({
   image?: string;
 }) {
   const { t } = useTranslation();
+  const heroImage =
+    image ||
+    'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
+
   return (
     <section className="iqraa-category-hero">
       <div className="iqraa-category-hero__content">
@@ -166,24 +172,46 @@ function CategoryHero({
           {description ||
             t(
               'pages.categories.hero_desc',
-              'اكتشف منتجات مختارة بعناية لتجربة قراءة وكتابة أكثر تركيزاً وراحة.'
+              'قراءة. كتابة. دراسة. بدون إزعاج للعين.'
             )}
         </p>
+
+        <div className="iqraa-category-hero__actions">
+          <Link to="/#shop-by-need" className="iqraa-category-hero__btn btn--primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m15 4 5 5" />
+              <path d="M4 20 18.5 5.5" />
+              <path d="M6 4v4M4 6h4M18 16v4M16 18h4" />
+            </svg>
+            {t('pages.product.help_choose', 'ساعدني على اختيار الجهاز')}
+          </Link>
+          <Link
+            to={url.compare}
+            className="iqraa-category-hero__btn btn--outline"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+              <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+              <path d="M7 21h10" />
+              <path d="M12 3v18" />
+              <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+            </svg>
+            {t('pages.product.compare_devices', 'المقارنة بين الأجهزة')}
+          </Link>
+        </div>
       </div>
 
-      {image && (
-        <div className="iqraa-category-hero__media" aria-hidden="true">
-          <Image
-            src={image}
-            alt=""
-            width={520}
-            height={320}
-            className="iqraa-category-hero__image"
-            objectFit="contain"
-            noWrapper
-          />
-        </div>
-      )}
+      <div className="iqraa-category-hero__media" aria-hidden="true">
+        <Image
+          src={heroImage}
+          alt=""
+          width={520}
+          height={320}
+          className="iqraa-category-hero__image"
+          objectFit="contain"
+          noWrapper
+        />
+      </div>
     </section>
   );
 }
@@ -192,35 +220,35 @@ function CategoryBenefits() {
   const { t } = useTranslation();
   const items = [
     {
-      icon: 'truck',
-      title: t('pages.product.trust.shipping', 'شحن مجاني'),
-      desc: t('pages.product.trust.shipping_desc', 'على الأجهزة المؤهلة'),
+      icon: 'book',
+      title: t('pages.categories.benefit_reading', 'مناسبة للقراءة'),
+      desc: t('pages.categories.benefit_reading_desc', 'والتدوين والدراسة'),
     },
     {
-      icon: 'shield',
-      title: t('pages.product.trust.warranty', 'ضمان رسمي'),
-      desc: t('pages.product.trust.warranty_desc', 'من الوكيل المعتمد'),
+      icon: 'feather',
+      title: t('pages.categories.benefit_light', 'خفيفة وسهلة الحمل'),
+      desc: t('pages.categories.benefit_light_desc', 'للمذاكرة والعمل'),
     },
     {
-      icon: 'support',
-      title: t('pages.product.trust.support', 'دعم فني عربي'),
-      desc: t('pages.product.trust.support_desc', 'قبل وبعد الشراء'),
+      icon: 'battery',
+      title: t('pages.categories.benefit_battery', 'بطارية تدوم طويلاً'),
+      desc: t('pages.categories.benefit_battery_desc', 'للاستخدام اليومي'),
     },
     {
-      icon: 'payment',
-      title: t('pages.product.trust.payment', 'دفع آمن'),
-      desc: t('pages.product.trust.payment_desc', 'ومتعدد الوسائل'),
+      icon: 'eye',
+      title: t('pages.categories.benefit_comfort', 'مريحة للعين'),
+      desc: t('pages.categories.benefit_comfort_desc', 'شاشة بحبر إلكتروني'),
     },
   ];
 
   const icon = (name: string) => {
-    if (name === 'truck')
-      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>;
-    if (name === 'shield')
-      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
-    if (name === 'support')
-      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>;
-    return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>;
+    if (name === 'book')
+      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>;
+    if (name === 'feather')
+      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>;
+    if (name === 'battery')
+      return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 13v-2"/></svg>;
+    return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>;
   };
 
   return (

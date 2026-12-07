@@ -333,4 +333,14 @@ describe('ProductDetails brand', () => {
   });
 });
 
+describe('ProductDetails payment methods', () => {
+  it('renders the payment methods strip alongside installment info', async () => {
+    const { container } = render(<ProductDetails product={makeProduct({ price: 2499 })} />);
+    await waitFor(() => expect(container.querySelector('.pdp-payment-methods')).toBeTruthy());
+    expect(container.querySelector('.pdp-payment-methods__label')?.textContent).toBe(
+      'pages.product.payment_methods'
+    );
+  });
+});
+
 // Description embeds/read-more moved to PDP tabs (ProductEnhancedSections) in the Iqraa redesign.

@@ -39,22 +39,40 @@
         },
         "slides": [
           {
-            "image": "https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp",
-            "title": "اقرأ بلا حدود",
-            "description": "أجهزة BOOX للقراءة والكتابة بالحبر الإلكتروني — شحن مجاني وتقسيط يصل إلى 4 أشهر.",
-            "btnname": "تسوّق الآن",
+            "image": "/banners/hero-02.jpg",
+            "title": "حيث تبدأ المعرفة",
+            "description": "أجهزة القراءة الإلكترونية والكتابة الذكية — لتجربة أفضل في القراءة والدراسة والعمل.",
+            "btnname": "تسوّق الأجهزة الآن",
             "url": "/latest-products",
             "without_overlay": false,
             "__hidden": ""
           },
           {
-            "image": "",
-            "video": "",
-            "title": "",
-            "description": "",
-            "btnname": "",
-            "url": "",
-            "without_overlay": false
+            "image": "/banners/hero-04.jpg",
+            "title": "مجموعة BOOX الكاملة",
+            "description": "اختر المقاس والشاشة المناسبة لأسلوبك في القراءة وتدوين الملاحظات.",
+            "btnname": "تصفح جميع الأجهزة",
+            "url": "/latest-products",
+            "without_overlay": false,
+            "__hidden": ""
+          },
+          {
+            "image": "/banners/hero-1.jpg",
+            "title": "قراءة مريحة أينما كنت",
+            "description": "أجهزة محمولة بحجم الجيب وشاشة حبر إلكتروني تحافظ على راحة عينيك.",
+            "btnname": "اكتشف الأجهزة المدمجة",
+            "url": "/latest-products",
+            "without_overlay": false,
+            "__hidden": ""
+          },
+          {
+            "image": "/banners/hero-4.jpg",
+            "title": "باقات وعروض اقرأ",
+            "description": "أجهزة مع أقلام وحافظات وملحقات متكاملة بشحن مجاني وتقسيط ميسر.",
+            "btnname": "تصفح العروض",
+            "url": "/offers",
+            "without_overlay": false,
+            "__hidden": ""
           }
         ]
       }
@@ -94,96 +112,39 @@
       }
     },
     {
-      "id": "b-69fecd0db531",
+      "id": "b-f1ba05c103e0",
       "path": "main-links",
       "fields": {
-        "ar": {
-          "title": "تسوّق حسب القسم"
-        },
-        "key": "2b1b130b-5b37-422a-9683-e0fd367460c0",
-        "links": [
-          {
-            "ar": {
-              "title": "وصل حديثاً"
-            },
-            "icon": "sicon-packed-box",
-            "title": "وصل حديثاً",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "شاشة كبيرة"
-            },
-            "icon": "sicon-fabric-swatch",
-            "title": "شاشة كبيرة",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "شاشة متوسطة"
-            },
-            "icon": "sicon-barcode-scan",
-            "title": "شاشة متوسطة",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "شاشة ملونة"
-            },
-            "icon": "sicon-image-carousel",
-            "title": "شاشة ملونة",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "حافظات وأغلفة"
-            },
-            "icon": "sicon-inbox-full",
-            "title": "حافظات وأغلفة",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "الأقلام والملحقات"
-            },
-            "icon": "sicon-calendar-date",
-            "title": "الأقلام والملحقات",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "أجهزة التحكم"
-            },
-            "icon": "sicon-game-controller-alt",
-            "title": "أجهزة التحكم",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "تخفيضات"
-            },
-            "icon": "sicon-store2",
-            "title": "تخفيضات",
-            "url": "/offers",
-            "__hidden": ""
-          }
-        ],
-        "versions": null,
+        "title": "تسوق حسب احتياجك",
+        "description": "اختر ما يناسب أسلوبك في القراءة والتعلم والعمل",
         "show_cats": false,
         "show_controls": true,
         "channel_visibility": {
           "desktop": true,
           "mobile": true
         },
-        "merge_with_top_component": false,
-        "title": " "
+        "links": [
+          {
+            "title": "القراءة اليومية",
+            "description": "تجربة قراءة مريحة وصحية",
+            "url": "/latest-products"
+          },
+          {
+            "title": "الدراسة والبحث",
+            "description": "تدوين الملاحظات وقراءة المراجع",
+            "url": "/latest-products"
+          },
+          {
+            "title": "العمل والإنتاجية",
+            "description": "تنظيم المهام وتعدد الاستخدامات",
+            "url": "/latest-products"
+          },
+          {
+            "title": "التنقل والسفر",
+            "description": "أجهزة خفيفة بحجم الجيب",
+            "url": "/latest-products"
+          }
+        ]
       }
     },
     {
@@ -274,76 +235,6 @@
           "mobile": true
         },
         "position": 2
-      }
-    },
-    {
-      "id": "b-f1ba05c103e0",
-      "path": "enhanced-square-banners",
-      "fields": {
-        "key": "b89edc4a-ce0b-468f-8323-2da48147bb32",
-        "banners": [
-          {
-            "ar": {
-              "title": "وصل حديثاً",
-              "description": "أحدث أجهزة BOOX للقراءة والكتابة"
-            },
-            "title": "وصل حديثاً",
-            "description": "أحدث أجهزة BOOX للقراءة والكتابة",
-            "image": "https://cdn.salla.sa/WZNRy/e4d7bb4e-afb7-4c8d-aa5d-d060362ea240-500x500-a6mvtpuxbJ0CRsSxPMNbFdXl45sCasJsJpRKo6SY.jpg",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "شاشة كبيرة",
-              "description": "مساحة أوسع للكتب والملفات والملاحظات"
-            },
-            "title": "شاشة كبيرة",
-            "description": "مساحة أوسع للكتب والملفات والملاحظات",
-            "image": "https://cdn.salla.sa/WZNRy/e54bc2cc-b40d-4a05-a876-e870fba7f77b-500x500-wuB558KPDcwKNsrgIiyghqPODphELK1HUTA9nXB2.jpg",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "شاشة متوسطة",
-              "description": "خفيفة تناسب القراءة اليومية والتنقل"
-            },
-            "title": "شاشة متوسطة",
-            "description": "خفيفة تناسب القراءة اليومية والتنقل",
-            "image": "https://cdn.salla.sa/WZNRy/070efc43-c38e-4091-bcbc-d362f9317535-500x500-ImgpICR0OMgGoLViB7rzIws9EStENQMa2Ukjlzaw.jpg",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "شاشة ملونة",
-              "description": "للكتب المصورة والملاحظات الملوّنة"
-            },
-            "title": "شاشة ملونة",
-            "description": "للكتب المصورة والملاحظات الملوّنة",
-            "image": "https://cdn.salla.sa/WZNRy/fb4b6782-cde7-4a13-a8c0-a5e8601cfb61-500x500-Yvg5t7SQ7sifPdOZo8vTKBroLtFQtmHdxh3emqOR.jpg",
-            "url": "/latest-products",
-            "__hidden": ""
-          },
-          {
-            "ar": {
-              "title": "حافظات وملحقات",
-              "description": "أقلام ورؤوس أقلام وأجهزة تحكم"
-            },
-            "title": "حافظات وملحقات",
-            "description": "أقلام ورؤوس أقلام وأجهزة تحكم",
-            "image": "https://cdn.salla.sa/WZNRy/929f2970-4d7a-479b-a4a6-1c974cc66195-500x500-0ZELVvaOhc8ThQKPdUlq2XrO7y5R4LJq2qCn4Hv6.jpg",
-            "url": "/latest-products",
-            "__hidden": ""
-          }
-        ],
-        "versions": null,
-        "languages": null,
-        "channel_visibility": {
-          "desktop": true,
-          "mobile": true
-        }
       }
     },
     {
@@ -593,6 +484,53 @@
         },
         "title": "مدونة اقرأ",
         "description": "مقالات ونصائح عن القراءة الإلكترونية وأجهزة BOOX."
+      }
+    },
+    {
+      "id": "b-discover-tiles",
+      "path": "enhanced-square-banners",
+      "fields": {
+        "title": "اكتشف المزيد في اقرأ",
+        "description": "",
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        },
+        "banners": [
+          {
+            "title": "جميع الأجهزة",
+            "description": "تصفح جميع الأجهزة",
+            "url": "/latest-products"
+          },
+          {
+            "title": "الملحقات",
+            "description": "أقلام، أغطية، حماية وغيرها",
+            "url": "/search?q=%D9%85%D9%84%D8%AD%D9%82%D8%A7%D8%AA"
+          },
+          {
+            "title": "عروض خاصة",
+            "description": "وفر مع عروض الموسم",
+            "url": "/offers"
+          },
+          {
+            "title": "المدونة",
+            "description": "مقالات وأدلة استخدام",
+            "url": "/blog"
+          },
+          {
+            "title": "حلول الأعمال",
+            "description": "للمؤسسات والمدارس",
+            "url": "/business"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-newsletter",
+      "path": "newsletter",
+      "fields": {
+        "title": "كن أول من يعرف بالعروض الجديدة",
+        "description": "اشترك في نشرتنا البريدية لتصلك أحدث الأجهزة والعروض والمقالات."
       }
     }
   ]
