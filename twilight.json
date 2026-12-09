@@ -1,11 +1,11 @@
 {
   "type": "react",
   "name": {
-    "ar": "اقرأ",
-    "en": "Iqraa"
+    "ar": "Iqraa By 100MillionDev",
+    "en": "Iqraa By 100MillionDev"
   },
   "repository": "https://github.com/Ayman-AbdelMohaimen/Iqraa-By-100MillionDev",
-  "author_email": "support@100milliondev.com",
+  "author_email": "contact@readboox.com",
   "features": [
     "mega-menu",
     "fonts",
@@ -2831,7 +2831,7 @@
       ]
     }
   ],
-  "support_url": "https://100milliondev.com",
+  "support_url": "https://readboox.com",
   "description": {
     "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
     "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
