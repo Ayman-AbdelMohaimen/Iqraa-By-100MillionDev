@@ -474,6 +474,149 @@
       "required": false,
       "value": false,
       "selected": false
+    },
+    {
+      "type": "static",
+      "id": "static-line-media",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-media",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'>صور السلايدر والخلفيات</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "hero_bg_slide_1",
+      "label": "صورة السلايدر الرئيسي — الشريحة 1",
+      "description": "تظهر بدلاً من صورة الشريحة الأولى عند رفعها هنا (المقاس الموصى به 1920×800 بكسل). اتركه فارغاً لاستخدام صورة السلايدر الافتراضية أو عنصر الصفحة الرئيسية.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "hero_bg_slide_2",
+      "label": "صورة السلايدر الرئيسي — الشريحة 2",
+      "description": "تظهر في الشريحة الثانية من السلايدر الرئيسي عند رفعها هنا (المقاس الموصى به 1920×800 بكسل).",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "hero_bg_slide_3",
+      "label": "صورة السلايدر الرئيسي — الشريحة 3",
+      "description": "تظهر في الشريحة الثالثة من السلايدر الرئيسي عند رفعها هنا (المقاس الموصى به 1920×800 بكسل).",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "hero_bg_slide_4",
+      "label": "صورة السلايدر الرئيسي — الشريحة 4",
+      "description": "تظهر في الشريحة الرابعة من السلايدر الرئيسي عند رفعها هنا (المقاس الموصى به 1920×800 بكسل).",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "hero_fallback_image",
+      "label": "صورة الخلفية الافتراضية للسلايدر",
+      "description": "صورة خلفية بديلة تُستخدم إذا تُركت شريحة السلايدر بدون صورة.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "id": "hero_show_device_image",
+      "label": "إظهار صورة الجهاز في الهيرو عند غياب صورة البنر",
+      "description": "إظهار صورة الجهاز الأمامية تلقائياً عندما لا تحتوي شريحة السلايدر على صورة خلفية.",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "hero_device_image",
+      "label": "صورة الجهاز الأمامية في الهيرو",
+      "description": "تُستبدل بها صورة الجهاز الافتراضية في الهيرو عند تفعيل الخيار السابق.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "category_hero_image",
+      "label": "صورة رأس صفحة الأقسام والمنتجات",
+      "description": "صورة بديلة تظهر في رأس صفحات المنتجات والأقسام عند عدم وجود صورة مخصصة للتصنيف.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "pdp_overview_fallback_image",
+      "label": "صورة النظرة العامة الافتراضية بصفحة المنتج",
+      "description": "تظهر في قسم النظرة العامة داخل صفحة المنتج فقط إذا لم تتوفر صور كافية للمنتج.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "pdp_cta_image",
+      "label": "صورة بنر المقارنة أسفل صفحة المنتج",
+      "description": "صورة الأجهزة الظاهرة في بطاقة «هل ما زلت متردداً؟» أسفل صفحة المنتج.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "business_hero_image",
+      "label": "صورة رأس صفحة حلول المؤسسات (/business)",
+      "description": "صورة البانر الرئيسية في أعلى صفحة حلول الأعمال والمؤسسات.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "business_showcase_image",
+      "label": "صورة استخدامات الأجهزة في صفحة المؤسسات",
+      "description": "الصورة الظاهرة في قسم «استخدامات الأجهزة في المؤسسات» بصفحة /business.",
+      "format": "image",
+      "required": false,
+      "value": null
+    },
+    {
+      "type": "string",
+      "icon": "sicon-image",
+      "id": "newsletter_bg_image",
+      "label": "صورة خلفية قسم النشرة البريدية",
+      "description": "خلفية اختيارية لبطاقة النشرة البريدية أسفل الصفحة الرئيسية.",
+      "format": "image",
+      "required": false,
+      "value": null
     }
   ],
   "components": [
@@ -533,21 +676,43 @@
           "item_label": "صورة",
           "value": [
             {
-              "slides.image": "https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp",
-              "slides.title": "",
-              "slides.description": "",
-              "slides.without_overlay": true,
+              "slides.image": "/banners/hero-02.jpg",
+              "slides.title": "حيث تبدأ المعرفة",
+              "slides.description": "أجهزة القراءة الإلكترونية والكتابة الذكية — لتجربة أفضل في القراءة والدراسة والعمل.",
+              "slides.btnname": "تسوّق الأجهزة الآن",
+              "slides.without_overlay": false,
               "slides.url__type": "custom",
               "slides.url": "/latest-products",
               "__hidden": ""
             },
             {
-              "slides.image": "https://cdn.salla.sa/WZNRy/e54bc2cc-b40d-4a05-a876-e870fba7f77b-500x500-wuB558KPDcwKNsrgIiyghqPODphELK1HUTA9nXB2.jpg",
-              "slides.title": "أجهزة BOOX للقراءة والكتابة",
-              "slides.description": "شاشة حبر إلكتروني مريحة للعين، شحن مجاني وتقسيط يصل إلى 4 أشهر.",
+              "slides.image": "/banners/hero-04.jpg",
+              "slides.title": "مجموعة BOOX الكاملة",
+              "slides.description": "اختر المقاس والشاشة المناسبة لأسلوبك في القراءة وتدوين الملاحظات.",
+              "slides.btnname": "تصفح جميع الأجهزة",
               "slides.without_overlay": false,
               "slides.url__type": "custom",
               "slides.url": "/latest-products",
+              "__hidden": ""
+            },
+            {
+              "slides.image": "/banners/hero-1.jpg",
+              "slides.title": "قراءة مريحة أينما كنت",
+              "slides.description": "أجهزة محمولة بحجم الجيب وشاشة حبر إلكتروني تحافظ على راحة عينيك.",
+              "slides.btnname": "اكتشف الأجهزة المدمجة",
+              "slides.without_overlay": false,
+              "slides.url__type": "custom",
+              "slides.url": "/latest-products",
+              "__hidden": ""
+            },
+            {
+              "slides.image": "/banners/hero-4.jpg",
+              "slides.title": "باقات وعروض اقرأ",
+              "slides.description": "أجهزة مع أقلام وحافظات وملحقات متكاملة بشحن مجاني وتقسيط ميسر.",
+              "slides.btnname": "تصفح العروض",
+              "slides.without_overlay": false,
+              "slides.url__type": "custom",
+              "slides.url": "/offers",
               "__hidden": ""
             }
           ],
@@ -561,7 +726,29 @@
               "format": "image",
               "required": true,
               "placeholder": null,
-              "description": "* المقاس المناسب للصورة هو 900×600 بكسل"
+              "description": "* المقاس المناسب للصورة هو 1920×800 بكسل"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.mobile_image",
+              "label": "صورة البنر للجوال (اختياري)",
+              "format": "image",
+              "required": false,
+              "placeholder": null,
+              "description": "صورة بديلة مخصصة لشاشات الجوال عند الرغبة."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.device_image",
+              "label": "صورة الجهاز الأمامية (اختياري)",
+              "format": "image",
+              "required": false,
+              "placeholder": null,
+              "description": "تظهر في حال عدم وضع صورة بنر كاملة للشريحة."
             },
             {
               "type": "string",
@@ -2631,6 +2818,15 @@
           "required": false,
           "format": "text",
           "maxLength": 240
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "label": "صورة خلفية القسم (اختياري)",
+          "id": "background_image",
+          "value": null,
+          "required": false,
+          "format": "image"
         }
       ]
     }

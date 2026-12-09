@@ -11,7 +11,16 @@ import { SallaSlider } from '@salla.sa/twilight-components-react/slider';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { getCdnImageSrcSet, getCdnImageUrl } from '@salla.sa/twilight-theme-engine/utils/cdn-image';
 import { parseSlideVideo, youtubeEmbedUrl } from '../../lib/slideVideo';
+import {
+  mergeSliderSettingOverrides,
+  resolveImageSetting,
+  useThemeMediaSettings,
+} from '../../lib/themeMedia';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
+
+const DEFAULT_HERO_FALLBACK_IMAGE = '/banners/hero-01.jpg';
+const DEFAULT_HERO_DEVICE_IMAGE =
+  'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
 import { useFirstInteraction } from '../../hooks/useFirstInteraction';
 
 /** CDN widths for a full-width slide, from phones to wide desktops. */
@@ -36,6 +45,7 @@ export interface SliderBanner {
   url?: string;
   image?: string;
   mobile_image?: string;
+  device_image?: string;
   video?: string;
   title?: string;
   subtitle?: string;
@@ -238,8 +248,19 @@ function HeroWord({ icon, children }: { icon: ReactNode; children: ReactNode }) 
   );
 }
 
-function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean }) {
+function SlideText({
+  slide,
+  poster,
+  showDeviceImage,
+  fallbackDeviceImage,
+}: {
+  slide: SliderBanner;
+  poster?: boolean;
+  showDeviceImage: boolean;
+  fallbackDeviceImage: string;
+}) {
   const hasSlideImage = Boolean(slide.image?.trim());
+  const deviceSrc = resolveImageSetting(slide.device_image, fallbackDeviceImage);
   return (
     <div className="iqraa-hero-container container h-full relative z-10">
       {/* Copy — the inline start side in Arabic (right). */}
@@ -282,10 +303,10 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
 
       {/* Device (fallback when slide has no banner image) + the white vertical-words card. */}
       <div className="iqraa-hero-visual">
-        {!hasSlideImage && (
+        {!hasSlideImage && showDeviceImage && deviceSrc && (
           <div className="iqraa-hero-device-wrapper">
             <img
-              src="https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp"
+              src={deviceSrc}
               alt="جهاز BOOX للقراءة والكتابة"
               className="iqraa-hero-device-img"
               loading="eager"
@@ -350,11 +371,21 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
 }
 
 export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSliderProps) {
-  const slides = data.slider_banner || data.slides || [];
+  const themeMedia = useThemeMediaSettings();
+  const slides = mergeSliderSettingOverrides(data.slider_banner || data.slides || [], themeMedia);
+  const fallbackBg = resolveImageSetting(
+    themeMedia.hero_fallback_image,
+    DEFAULT_HERO_FALLBACK_IMAGE
+  );
+  const fallbackDeviceImage = resolveImageSetting(
+    themeMedia.hero_device_image,
+    DEFAULT_HERO_DEVICE_IMAGE
+  );
+  const showDeviceImage = themeMedia.hero_show_device_image !== false;
   const position = data.position ?? 1;
   const hasMultipleSlides = slides.length > 1;
   const inContainer = Boolean(data.in_container);
-  const firstImage = slides[0]?.image;
+  const firstImage = resolveImageSetting(slides[0]?.image, themeMedia.hero_fallback_image);
   // SSR copy of slide 1 over the slider until Swiper is up. SallaSlider renders only a
   // skeleton until hydration, so the hero image (the LCP) used to be requested late.
   const [showPoster, setShowPoster] = useState(
@@ -401,16 +432,33 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
               <div
                 className={`${slide.without_overlay ? '' : 'overlay-bg'} bg-cover bg-center absolute inset-0`}
               >
-                <img
-                  {...slideImage(slide.image?.trim() || '/banners/hero-01.jpg')}
-                  alt=""
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover object-center"
-                />
+                {slide.mobile_image?.trim() ? (
+                  <picture>
+                    <source media="(max-width: 767px)" srcSet={slide.mobile_image.trim()} />
+                    <img
+                      {...slideImage(resolveImageSetting(slide.image, fallbackBg))}
+                      alt=""
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    />
+                  </picture>
+                ) : (
+                  <img
+                    {...slideImage(resolveImageSetting(slide.image, fallbackBg))}
+                    alt=""
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                )}
                 {motionAllowed && <SlideVideo url={slide.video} poster={slide.image} />}
               </div>
-              <SlideText slide={slide} />
+              <SlideText
+                slide={slide}
+                showDeviceImage={showDeviceImage}
+                fallbackDeviceImage={fallbackDeviceImage}
+              />
             </div>
           ))}
         </div>
@@ -423,7 +471,7 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
               className={`${first.without_overlay ? '' : 'overlay-bg'} absolute inset-0 overflow-hidden`}
             >
               <img
-                {...slideImage(first.image)}
+                {...slideImage(resolveImageSetting(first.image, themeMedia.hero_fallback_image))}
                 alt=""
                 fetchPriority="high"
                 loading="eager"
@@ -431,7 +479,12 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
                 className="w-full h-full object-cover object-center"
               />
             </div>
-            <SlideText slide={first} poster />
+            <SlideText
+              slide={first}
+              poster
+              showDeviceImage={showDeviceImage}
+              fallbackDeviceImage={fallbackDeviceImage}
+            />
           </div>
         </div>
       )}

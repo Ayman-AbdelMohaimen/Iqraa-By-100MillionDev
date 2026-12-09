@@ -2,7 +2,11 @@ import { memo, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } 
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { youtubeFacades } from '../../lib/descriptionVideos';
+import { resolveImageSetting, useThemeMediaSettings } from '../../lib/themeMedia';
 import { ProductMetadata } from './ProductMetadata';
+
+const DEFAULT_PDP_OVERVIEW_IMAGE =
+  'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
 
 export interface ProductEnhancedSectionsProps {
   product: Product;
@@ -102,6 +106,7 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
     setPlayingVideos((current) => new Set(current).add(index));
   };
 
+  const themeMedia = useThemeMediaSettings();
   const isAccessory = useMemo(() => isAccessoryProduct(product), [product]);
 
   const audienceList = isAccessory
@@ -314,12 +319,13 @@ export const ProductEnhancedSections = memo(function ProductEnhancedSections({
                   </p>
                 </div>
                 <img
-                  src={
-                    product.images?.[1]?.url ||
-                    product.image?.url ||
-                    product.images?.[0]?.url ||
-                    'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp'
-                  }
+                  src={resolveImageSetting(
+                    product.images?.[1]?.url,
+                    product.image?.url,
+                    product.images?.[0]?.url,
+                    themeMedia.pdp_overview_fallback_image,
+                    DEFAULT_PDP_OVERVIEW_IMAGE
+                  )}
                   alt={product.name}
                   className="pdp-overview__image"
                   loading="lazy"

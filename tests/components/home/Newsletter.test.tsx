@@ -44,4 +44,13 @@ describe('Newsletter', () => {
 
     expect(getByText('تم الاشتراك بنجاح')).toBeTruthy();
   });
+
+  it('applies custom background image styling when provided', () => {
+    const { container } = render(
+      <Newsletter data={{ background_image: 'https://cdn.example.com/newsletter-bg.webp' }} />
+    );
+    const card = container.querySelector('.iqraa-newsletter__card') as HTMLElement | null;
+    expect(card?.classList.contains('iqraa-newsletter__card--with-bg')).toBe(true);
+    expect(card?.style.backgroundImage).toContain('https://cdn.example.com/newsletter-bg.webp');
+  });
 });

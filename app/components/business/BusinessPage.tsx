@@ -1,6 +1,10 @@
 import { memo, useState, type FormEvent } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
+import { resolveImageSetting, useThemeMediaSettings } from '../../lib/themeMedia';
+
+const DEFAULT_BUSINESS_SHOWCASE_IMAGE =
+  'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
 
 interface SectorDevice {
   name: string;
@@ -70,6 +74,12 @@ const SECTOR_DEVICES: Record<string, SectorDevice[]> = {
 
 export const BusinessPage = memo(function BusinessPage() {
   const { store } = useTwilight();
+  const themeMedia = useThemeMediaSettings();
+  const heroImage = resolveImageSetting(themeMedia.business_hero_image, '/banners/hero-02.jpg');
+  const showcaseImage = resolveImageSetting(
+    themeMedia.business_showcase_image,
+    DEFAULT_BUSINESS_SHOWCASE_IMAGE
+  );
   const [activeTab, setActiveTab] = useState<'schools' | 'universities' | 'centers' | 'companies'>('schools');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -133,7 +143,7 @@ export const BusinessPage = memo(function BusinessPage() {
           </div>
           <div className="business-hero__media">
             <img
-              src="/banners/hero-02.jpg"
+              src={heroImage}
               alt="حلول المؤسسات منصة اقرأ"
               className="business-hero__img"
               loading="eager"
@@ -311,7 +321,7 @@ export const BusinessPage = memo(function BusinessPage() {
             <div className="business-usage-box">
               <div className="business-usage-img">
                 <img
-                  src="https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp"
+                  src={showcaseImage}
                   alt="استخدامات الأجهزة"
                   loading="lazy"
                 />

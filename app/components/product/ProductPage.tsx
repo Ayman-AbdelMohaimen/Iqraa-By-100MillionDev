@@ -17,7 +17,11 @@ import { AddToCartForm } from './AddToCartForm';
 import { BlockHookSlot } from '../common';
 import { ProductsSlider } from '../home';
 import { url } from '../../lib/brandMenu';
+import { resolveImageSetting, useThemeMediaSettings } from '../../lib/themeMedia';
 import { useState } from 'react';
+
+const DEFAULT_PDP_CTA_IMAGE =
+  'https://cdn.files.salla.network/other/1935517889/720a8394-d7f2-4fc4-a396-5aeb3690b256-original.webp';
 
 /**
  * "Similar products" slider. A separate component (not inline in
@@ -80,6 +84,7 @@ function RelatedProducts({
 export function ProductPage({ product: initialProduct, page }: ProductPageProps) {
   const { theme, store } = useTwilight();
   const { t } = useTranslation();
+  const themeMedia = useThemeMediaSettings();
   const { product } = useProduct(initialProduct);
   const { commentsKey } = useComments();
   const blockScope = useMemo(() => ({ product_id: product.id }), [product.id]);
@@ -220,7 +225,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
           <div className="pdp-bottom-cta__card">
             <div className="pdp-bottom-cta__visual">
               <img
-                src="https://cdn.files.salla.network/other/1935517889/720a8394-d7f2-4fc4-a396-5aeb3690b256-original.webp"
+                src={resolveImageSetting(themeMedia.pdp_cta_image, DEFAULT_PDP_CTA_IMAGE)}
                 alt=""
                 width="280"
                 height="180"

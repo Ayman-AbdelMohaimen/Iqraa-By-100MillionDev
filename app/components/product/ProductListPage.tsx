@@ -22,7 +22,11 @@ import { Testimonials, useReorderButtons } from '@salla.sa/twilight-theme-engine
 import { product, parseNextPageToken } from '@salla.sa/twilight-theme-engine/api/product';
 import type { ProductListLoaderData } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
+import { resolveImageSetting, useThemeMediaSettings } from '../../lib/themeMedia';
 import { ProductCard } from './ProductCard';
+
+const DEFAULT_CATEGORY_HERO_IMAGE =
+  'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
 import { useAppliedFilters } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 import { BlockHookSlot, BottomSheet } from '../common';
@@ -155,9 +159,12 @@ function CategoryHero({
   image?: string;
 }) {
   const { t } = useTranslation();
-  const heroImage =
-    image ||
-    'https://cdn.files.salla.network/other/1935517889/77ef714f-cec6-4030-b79e-1834d356604b-original.webp';
+  const themeMedia = useThemeMediaSettings();
+  const heroImage = resolveImageSetting(
+    image,
+    themeMedia.category_hero_image,
+    DEFAULT_CATEGORY_HERO_IMAGE
+  );
 
   return (
     <section className="iqraa-category-hero">

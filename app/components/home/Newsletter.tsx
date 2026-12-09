@@ -1,17 +1,21 @@
 import { memo, useState, type FormEvent } from 'react';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { Mail01Icon } from '../icons';
+import { resolveImageSetting, useThemeMediaSettings } from '../../lib/themeMedia';
 
 export interface NewsletterProps {
   data?: {
     title?: string;
     description?: string;
+    background_image?: string;
     [key: string]: unknown;
   };
 }
 
 export const Newsletter = memo(function Newsletter({ data }: NewsletterProps = {}) {
   const { t } = useTranslation();
+  const themeMedia = useThemeMediaSettings();
+  const bgImage = resolveImageSetting(data?.background_image, themeMedia.newsletter_bg_image);
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -33,7 +37,10 @@ export const Newsletter = memo(function Newsletter({ data }: NewsletterProps = {
       className="iqraa-newsletter container my-8 md:my-14"
       aria-label={t('blocks.footer.newsletter', 'النشرة البريدية')}
     >
-      <div className="iqraa-newsletter__card">
+      <div
+        className={`iqraa-newsletter__card${bgImage ? ' iqraa-newsletter__card--with-bg' : ''}`}
+        style={bgImage ? { backgroundImage: `url(${bgImage})` } : undefined}
+      >
         <div className="iqraa-newsletter__content">
           <span className="iqraa-newsletter__icon" aria-hidden="true">
             <Mail01Icon />
